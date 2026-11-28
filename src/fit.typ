@@ -38,3 +38,13 @@
   pages.push(current)
   pages
 }
+
+/// For a recipe longer than one page, the largest size that needs no more pages
+/// than the smallest does.
+///
+/// - sizes: candidate type sizes, largest first.
+/// - pages: `size => int`.
+#let pick-paged(sizes, pages) = {
+  let fewest = pages(sizes.last())
+  sizes.find(size => pages(size) <= fewest)
+}

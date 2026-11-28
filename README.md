@@ -7,7 +7,9 @@ A Typst template that prints a recipe for the counter:
 - **Back of the first sheet:** a shopping list with amounts combined across the
   recipe, grouped by store aisle.
 
-Requires [Typst](https://typst.app) 0.15. `just` is optional.
+Requires [Typst](https://typst.app) 0.15 and the
+[Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) font,
+installed or passed with `--font-path`. `just` is optional.
 
 ```sh
 just build    # render examples/ into build/
@@ -82,12 +84,16 @@ word to its bowl, so print in color.
 | `diet` | Required: `"vegetarian"` or `"carnivore"` |
 | `time-note` | Breakdown shown under the time |
 | `servings`, `source` | Optional |
-| `paper`, `font` | Default `"us-letter"`, `"Libertinus Serif"` |
+| `paper`, `font` | Default `"us-letter"`, Atkinson Hyperlegible with Libertinus Serif as fallback |
 
 ### `ing(name, quantity, unit)`
 
 - Quantity is a number, a range such as `(3, 4)`, or omitted.
 - `prep:` appears on the front only.
+- `note:` is advice for choosing the item, such as a substitute or weight. It
+  appears on the front and the shopping list.
+- `optional: true` marks the item on both. The shopping list shows it when every
+  use of the item is optional.
 - `aisle:` sets the shopping section: `Produce`, `Meat & Seafood`,
   `Dairy & Eggs`, `Bakery`, `Pantry`, `Spices`, or any other string.
 - `buy: none` leaves an item off the list. `buy: ing(..)` lists a substitute,
@@ -97,19 +103,21 @@ word to its bowl, so print in color.
 
 Uses are combined by name, ignoring case, so spell an ingredient the same way
 everywhere. Compatible units are added (3 tbsp + 1 tbsp = 4 tbsp, 1 lb + 8 oz =
-1½ lb). Incompatible units are listed side by side. A measured item that also
+1 1/2 lb). Incompatible units are listed side by side. A measured item that also
 has an unmeasured use reads "+ more".
 
 ### Fitting the page
 
-The front uses the largest type from 12 pt down to 11 pt that fits one page,
+The front uses the largest type from 16 pt down to 11 pt that fits one page,
 with each step's bowls stacked. If none fits, bowls are tried two abreast: each
 step with several bowls widens its mise en place column and reads left to right,
 top to bottom.
 
-A recipe too long either way continues at 11 pt with stacked bowls, under
-repeated column headings. A step and its bowls stay on the same page unless
-together they are taller than three quarters of a page.
+A recipe too long either way continues onto more pages with stacked bowls under
+repeated column headings, at the largest size that needs no more pages than 11 pt
+would. The shopping list uses 16 pt. Bold text in a step never wraps, so keep it
+to short phrases such as timings. A step and its bowls stay on the same page
+unless together they are taller than three quarters of a page.
 
 ### Printing
 

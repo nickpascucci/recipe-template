@@ -11,7 +11,7 @@
 
   step(
     group("Sprouts & zest",
-      ing("brussels sprouts", 1, "lb", prep: "trimmed, halved", aisle: "Produce", called: "sprouts"),
+      ing("brussels sprouts", 1, "lb", note: "or broccoli, cauliflower or cabbage", prep: "trimmed, halved", aisle: "Produce", called: "sprouts"),
       ing("lemon", 1, prep: "zest peeled, chopped (about 2 tsp)", aisle: "Produce", called: "zest"),
     ),
   )[
@@ -38,7 +38,7 @@
   step(
     group("Gnocchi",
       ing("extra-virgin olive oil", 1, "tbsp", aisle: "Pantry", called: "oil"),
-      ing("potato gnocchi (18 oz)", 1, "pkg", prep: "clumps broken up", aisle: "Pantry", called: "gnocchi"),
+      ing("potato gnocchi (18\u{a0}oz)", 1, "pkg", note: "shelf-stable or refrigerated", prep: "clumps broken up", aisle: "Pantry", called: "gnocchi"),
     ),
     group("Brown butter",
       ing("unsalted butter", 6, "tbsp", prep: "cut in 6 pieces", aisle: "Dairy & Eggs", called: "butter"),

@@ -1,0 +1,75 @@
+#import "../lib.typ": group, ing, recipe, step
+
+#recipe(
+  title: "Slow Cooker Venison Chili",
+  source: [Christi, ranchstylekitchen.com],
+  time: "4 hr 10 min",
+  time-note: "10 min prep · High 3–4 hr or Low 6–8 hr",
+  cost: "$30",
+  equipment: ("Stove", "Large skillet", "Slow cooker"),
+  diet: "carnivore",
+  servings: "4",
+
+  step(
+    group("Oil",
+      ing("olive oil", 2, "tbsp", aisle: "Pantry", called: "oil"),
+    ),
+    group("Venison",
+      ing("ground venison", 2, "lb", aisle: "Meat & Seafood", called: "venison"),
+    ),
+  )[
+    Heat the oil in the skillet over medium-high. Add the venison and cook,
+    breaking it up with a spatula, until completely browned, *7–10 min*. Drain
+    off excess fat if necessary and move the meat to the slow cooker.
+  ],
+
+  step(
+    group("Liquids", called: "liquids",
+      ing("diced tomatoes and green chilies (10\u{a0}oz)", 1, "can", aisle: "Pantry"),
+      ing("tomato sauce (8\u{a0}oz)", 1, "can", aisle: "Pantry"),
+      ing("chicken broth", 1, "cup", aisle: "Pantry"),
+      ing("Worcestershire sauce", 1, "tbsp", aisle: "Pantry"),
+    ),
+    group("Aromatics",
+      ing("small white onion", 1, prep: "diced", aisle: "Produce", called: "onion"),
+      ing("garlic", 3, "clove", prep: "minced (about 1\u{a0}1/2 tsp)", aisle: "Produce"),
+    ),
+    group("Spices", called: "spices",
+      ing("chili powder", 2, "tbsp", aisle: "Spices"),
+      ing("ground cumin", 2, "tsp", aisle: "Spices"),
+      ing("brown sugar", 1, "tsp", aisle: "Pantry"),
+      ing("ground black pepper", 1, "tsp", aisle: "Spices"),
+      ing("ground oregano", 1, "tsp", aisle: "Spices"),
+      ing("paprika", 1, "tsp", aisle: "Spices"),
+      ing("salt", 1, "tsp", aisle: "Spices"),
+      ing("seasoned salt", 1, "tsp", aisle: "Spices"),
+      ing("cayenne pepper", 0.5, "tsp", optional: true, aisle: "Spices"),
+    ),
+  )[
+    Stir the liquids, onion, garlic and spices into the meat. Cover and cook on
+    *High for 3–4 hr* or *Low for 6–8 hr*.
+  ],
+
+  step(
+    group("Slurry", called: "slurry",
+      ing("masa harina", 1, "tbsp", aisle: "Pantry"),
+      ing("warm water", 0.5, "cup", buy: none, called: "water"),
+    ),
+  )[
+    Stir the masa harina into the warm water in a small bowl. Stir the slurry
+    into the chili, replace the lid and cook *15 min* more.
+  ],
+
+  step(
+    group("Toppings",
+      ing("corn chips", aisle: "Pantry"),
+      ing("sour cream", aisle: "Dairy & Eggs"),
+      ing("green onions", prep: "chopped", aisle: "Produce"),
+      ing("cheddar cheese", prep: "shredded", aisle: "Dairy & Eggs", called: "cheddar"),
+      ing("crackers or cornbread", prep: "to serve", aisle: "Bakery", called: ("crackers", "cornbread")),
+    ),
+  )[
+    Top with corn chips, sour cream, green onions and cheddar. Serve with
+    crackers or cornbread.
+  ],
+)

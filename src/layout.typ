@@ -1,7 +1,7 @@
 /// Page layout: cooking pages on front faces, with a shopping list on the back
 /// of the first.
 
-#import "fit.typ": paginate, pick-fit
+#import "fit.typ": paginate, pick-fit, pick-paged
 #import "highlight.typ": as-terms, bowl-color, highlight-mentions, mentions
 #import "quantity.typ": format-qty
 #import "shopping.typ": aggregate, by-aisle, format-amounts, split-columns
@@ -29,7 +29,7 @@
 
 // Cooking side type sizes, largest first. The last is the smallest comfortable
 // to read at the counter.
-#let sizes = (12pt, 11.5pt, 11pt)
+#let sizes = range(11).map(step => 16pt - step * 0.5pt)
 
 #let margins = (x: 0.55in, y: 0.5in)
 
@@ -71,6 +71,8 @@
     grid(
       columns: facts.map(fact => fact.at(2, default: auto)),
       column-gutter: 1fr,
+      // Keeps neighbours apart when the facts fill the width.
+      inset: (right: 0.6em),
       ..facts.map(((label, value, ..)) => stack(spacing: 0.5em, caps(label), value)),
     ),
   )
@@ -81,7 +83,8 @@
   par(hanging-indent: 0.8em, justify: false, {
     if amount != "" [*#amount* ]
     use.name
-    if use.prep != none { text(fill: muted)[, #emph(use.prep)] }
+    let details = (use.note, use.prep, if use.optional { "optional" }).filter(detail => detail != none)
+    if details.len() > 0 { text(fill: muted)[, #emph(details.join("; "))] }
   })
 }
 
@@ -142,6 +145,8 @@
       // The inset matches a bowl card's so that first lines sit level.
       block(width: 100%, breakable: false, inset: (y: 0.5em), {
         anchor("step", number)
+        // Bold phrases are timings and temperatures, read as one unit.
+        show strong: box
         grid(
           columns: (1.8em, 1fr),
           column-gutter: 0.5em,
@@ -168,12 +173,21 @@
 #let aisle-block(aisle, entries, breakable) = block(width: 100%, breakable: breakable, below: 1.4em, {
   section(aisle)
   for item in entries {
+    // The amount leads the name so the two cannot be read across the wrong rows.
+    let amounts = format-amounts(item)
+    let details = item.notes + if item.optional { ("optional",) } else { () }
     block(above: 0.65em, breakable: false, grid(
-      columns: (1.4em, 1fr, auto),
+      columns: (1.4em, 1fr),
       column-gutter: 0.5em,
       box(width: 0.8em, height: 0.8em, stroke: 0.7pt, radius: 1pt),
-      item.name,
-      strong(format-amounts(item)),
+      par(justify: false, leading: 0.4em, {
+        if amounts != "" [*#amounts* ]
+        item.name
+        if details.len() > 0 {
+          linebreak()
+          details.join("; ")
+        }
+      }),
     ))
   }
 })
@@ -204,10 +218,12 @@
 /// - cost: estimated cost.
 /// - equipment: array of major equipment.
 /// - diet: "vegetarian" or "carnivore".
+/// - font: family, or families in order of preference.
 /// - steps: `step(..)` values in cooking order.
 ///
-/// The cooking side shrinks its type, then places bowls two abreast, to fit one
-/// page. A longer recipe runs onto further pages at a readable size.
+/// The cooking side takes the largest type that fits one page, placing bowls two
+/// abreast if only that fits. A longer recipe takes the largest type that needs no
+/// more pages than the smallest size does.
 ///
 /// Print double-sided. The shopping list is always page 2, backing the first
 /// sheet, and further cooking pages start on odd pages, so every cooking page
@@ -222,7 +238,7 @@
   diet: none,
   servings: none,
   paper: "us-letter",
-  font: "Libertinus Serif",
+  font: ("Atkinson Hyperlegible", "Libertinus Serif"),
   ..steps,
 ) = {
   for (name, value) in (title: title, time: time, cost: cost, equipment: equipment) {
@@ -295,16 +311,29 @@
     let fits(fit) = height(cooking-page(fit, every, true)) <= available.height
     let fit = pick-fit(sizes, (columns, size) => fits((columns: columns, size: size)))
 
-    let pages = (every,)
-    if not fits(fit) {
-      let room(first) = available.height - height(cooking-page(fit, (), first))
+    // How the steps fall across pages at a size, for a recipe too long for one.
+    let plan(size) = {
+      let sized-fit = (columns: fit.columns, size: size)
+      let room(first) = available.height - height(cooking-page(sized-fit, (), first))
+      let (first, rest) = (room(true), room(false))
       let rows = every.map(number => {
         let row = step-row(number, steps.pos().at(number - 1), bowls, fit.columns, false)
         // Measured without the column headings, which `room` accounts for.
-        height(sized(fit.size, method-grid(fit.columns, ..row)))
+        height(sized(size, method-grid(fit.columns, ..row)))
       })
-      pages = paginate(rows, room(true), room(false))
-        .map(indices => indices.map(index => every.at(index)))
+      let groups = paginate(rows, first, rest)
+      // A row taller than a page runs onto further ones.
+      let count = groups.enumerate().map(((page, indices)) => {
+        let used = indices.map(index => rows.at(index)).sum()
+        calc.max(1, calc.ceil(used / if page == 0 { first } else { rest }))
+      }).sum()
+      (groups: groups.map(indices => indices.map(index => every.at(index))), count: count)
+    }
+
+    let pages = (every,)
+    if not fits(fit) {
+      fit.size = pick-paged(sizes, size => plan(size).count)
+      pages = plan(fit.size).groups
     }
 
     cooking-page(fit, pages.first(), true)

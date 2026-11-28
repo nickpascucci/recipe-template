@@ -61,12 +61,12 @@
 
   step(
     group("Pork",
-      ing("boneless pork loin or sirloin roast", 2, "lb", prep: "blade end", aisle: "Meat & Seafood", called: "pork"),
+      ing("boneless pork loin or sirloin roast", 2, "lb", note: "blade end", aisle: "Meat & Seafood", called: "pork"),
     ),
   )[
     Slice the pork as thin as possible (freeze *15 min* first if it is soft).
     One slice at a time, pound inside a split zip-top bag with a heavy skillet or
-    meat pounder to under ¼ inch. Collect in a large bowl.
+    meat pounder to under 1/4 inch. Collect in a large bowl.
   ],
 
   step[
@@ -125,7 +125,7 @@
       ing("corn tortillas", (32, 48), prep: "warmed", aisle: "Bakery", called: "tortillas"),
       ing("medium white onion", 1, prep: "finely diced (about 1 cup)", aisle: "Produce", called: "onion"),
       ing("fresh cilantro", 0.5, "cup", prep: "leaves and tender stems, minced", aisle: "Produce", called: "cilantro"),
-      ing("salsa verde", 1, "cup", prep: "or another salsa", aisle: "Pantry", called: "salsa"),
+      ing("salsa verde", 1, "cup", note: "or another salsa", aisle: "Pantry", called: "salsa"),
       ing("limes", (3, 4), prep: "8 wedges each", aisle: "Produce", called: "lime"),
     ),
   )[

@@ -9,6 +9,9 @@ fail() { echo "FAIL: $*"; failures=$((failures + 1)); }
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 
+typst fonts | grep -x "Atkinson Hyperlegible" >/dev/null ||
+  fail "the Atkinson Hyperlegible font is not installed"
+
 # Prints "<shopping list page> <total pages>".
 pages() {
   local shopping

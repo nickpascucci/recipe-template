@@ -32,9 +32,11 @@
   unit
 }
 
+// Written with full-size digits, which stay legible at a distance and need no
+// special glyphs.
 #let fractions = (
-  (1 / 8, "⅛"), (1 / 4, "¼"), (1 / 3, "⅓"), (3 / 8, "⅜"), (1 / 2, "½"),
-  (5 / 8, "⅝"), (2 / 3, "⅔"), (3 / 4, "¾"), (7 / 8, "⅞"),
+  (1 / 8, "1/8"), (1 / 4, "1/4"), (1 / 3, "1/3"), (3 / 8, "3/8"), (1 / 2, "1/2"),
+  (5 / 8, "5/8"), (2 / 3, "2/3"), (3 / 4, "3/4"), (7 / 8, "7/8"),
 )
 
 /// Formats a non-negative number, preferring cooking fractions.
@@ -44,7 +46,8 @@
   let whole = int(calc.floor(value))
   for (fraction, glyph) in fractions {
     if calc.abs(value - whole - fraction) < 0.005 {
-      return if whole == 0 { glyph } else { str(whole) + glyph }
+      // A non-breaking space keeps a mixed number on one line.
+      return if whole == 0 { glyph } else { str(whole) + "\u{a0}" + glyph }
     }
   }
   str(calc.round(value, digits: 2))
@@ -56,7 +59,7 @@
   else { unit + "s" }
 }
 
-/// Human-readable amount, e.g. "½ cup", "3 cloves", "32–48".
+/// Human-readable amount, e.g. "1/2 cup", "3 cloves", "32–48".
 #let format-qty(qty, unit) = {
   if qty == none { return "" }
   let unit = normalize-unit(unit)

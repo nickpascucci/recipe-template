@@ -13,7 +13,19 @@
 ///   the list, and another `ing(..)` is listed in its place.
 /// - called: other words the method uses for it (string or array); mentions are
 ///   highlighted in the bowl's color, as is `name`.
-#let ing(name, ..amount, prep: none, aisle: none, buy: auto, called: ()) = {
+/// - note: advice for choosing it, such as a substitute or weight, shown on both
+///   the ingredient cards and the shopping list.
+/// - optional: marks it as optional in both places.
+#let ing(
+  name,
+  ..amount,
+  prep: none,
+  aisle: none,
+  buy: auto,
+  called: (),
+  note: none,
+  optional: false,
+) = {
   assert(amount.named() == (:), message: "unknown ing() argument: " + repr(amount.named()))
   let positional = amount.pos()
   assert(positional.len() <= 2, message: "ing() takes at most a quantity and a unit: " + name)
@@ -37,6 +49,8 @@
     aisle: aisle,
     buy: buy,
     called: as-terms(called),
+    note: note,
+    optional: optional,
   )
 }
 
@@ -89,9 +103,10 @@
 }
 
 /// Combines ingredient uses into one item per name, in order of first use.
-/// Each item is `(name, aisle, amounts, more)`: `amounts` holds one
-/// `(qty, unit)` per incompatible unit, and `more` marks an additional
-/// unmeasured use.
+/// Each item is `(name, aisle, amounts, more, notes, optional)`: `amounts` holds
+/// one `(qty, unit)` per incompatible unit, `more` marks an additional
+/// unmeasured use, `notes` lists each distinct note, and `optional` is true when
+/// every use is optional.
 #let aggregate(ingredients) = {
   let items = (:)
   for use in ingredients {
@@ -99,7 +114,11 @@
     if bought == none { continue }
 
     let key = lower(bought.name)
-    let item = items.at(key, default: (name: bought.name, aisle: none, buckets: (:), more: false))
+    let item = items.at(key, default: (
+      name: bought.name, aisle: none, buckets: (:), more: false, notes: (), optional: true,
+    ))
+    item.optional = item.optional and use.optional
+    if bought.note != none and bought.note not in item.notes { item.notes.push(bought.note) }
     if item.aisle == none {
       item.aisle = if bought.aisle != none { bought.aisle } else { use.aisle }
     }
@@ -131,6 +150,8 @@
       }
     }),
     more: item.more,
+    notes: item.notes,
+    optional: item.optional,
   ))
 }
 
@@ -149,7 +170,7 @@
   ordered.map(aisle => (aisle, items.filter(item => label(item) == aisle)))
 }
 
-/// Total amount of an aggregated item, e.g. "½ tsp + more".
+/// Total amount of an aggregated item, e.g. "1/2 tsp + more".
 #let format-amounts(item) = {
   let parts = item.amounts.map(amount => format-qty(amount.qty, amount.unit))
   if item.more and parts.len() > 0 { parts.push("more") }
