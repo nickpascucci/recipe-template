@@ -1,0 +1,32 @@
+#import "../src/quantity.typ": *
+
+// Unit spellings collapse to one canonical form.
+#assert.eq(normalize-unit(none), none)
+#assert.eq(normalize-unit("Tablespoons"), "tbsp")
+#assert.eq(normalize-unit("teaspoon"), "tsp")
+#assert.eq(normalize-unit("pounds"), "lb")
+#assert.eq(normalize-unit("ounces"), "oz")
+#assert.eq(normalize-unit("cups"), "cup")
+#assert.eq(normalize-unit("cloves"), "clove")
+#assert.eq(normalize-unit("bunches"), "bunch")
+#assert.eq(normalize-unit("slices"), "slice")
+
+#assert.eq(format-number(2), "2")
+#assert.eq(format-number(0.5), "½")
+#assert.eq(format-number(2.5), "2½")
+#assert.eq(format-number(1 / 3), "⅓")
+#assert.eq(format-number(1.75), "1¾")
+#assert.eq(format-number(0.999999), "1")
+#assert.eq(format-number(1.2), "1.2")
+#assert.eq(format-number(1005), "1005")
+
+#assert.eq(format-qty(none, none), "")
+#assert.eq(format-qty(3, "tablespoons"), "3 tbsp")
+#assert.eq(format-qty(1, "cup"), "1 cup")
+#assert.eq(format-qty(2, "cup"), "2 cups")
+#assert.eq(format-qty(0.5, "cup"), "½ cup")
+#assert.eq(format-qty(3, "clove"), "3 cloves")
+#assert.eq(format-qty(2, "bunch"), "2 bunches")
+#assert.eq(format-qty(2, none), "2")
+#assert.eq(format-qty((32, 48), none), "32–48")
+#assert.eq(format-qty((1, 2), "cup"), "1–2 cups")
