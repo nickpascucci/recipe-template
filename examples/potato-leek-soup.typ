@@ -6,7 +6,7 @@
   time: "50 min",
   cost: "$12",
   equipment: ("Instant Pot", "Immersion blender"),
-  diet: "carnivore",
+  diet: "vegetarian",
   servings: "6–8",
 
   step(
@@ -31,8 +31,8 @@
 
   step(
     group("Soup base",
-      ing("unsalted chicken stock", 4, "cup", aisle: "Pantry", called: "stock"),
-      ing("fish sauce", 2, "tbsp", note: "or regular soy sauce", aisle: "Pantry"),
+      ing("unsalted vegetable stock", 4, "cup", aisle: "Pantry", called: "stock"),
+      ing("soy sauce", 2, "tbsp", aisle: "Pantry"),
       ing("Yukon gold potatoes", 4, note: "about 1\u{a0}1/2\u{a0}lb", prep: "diced", aisle: "Produce", called: "potatoes"),
     ),
   )[
@@ -64,7 +64,7 @@
     ),
   )[
     - Add the toppings.
-    - If you like, add bacon bits, crisp fried leek or fresh herbs.
+    - If you like, add crisp fried leek or fresh herbs.
     - Serve at once.
   ],
 )
