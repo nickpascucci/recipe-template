@@ -1,4 +1,4 @@
-#import "../lib.typ": group, ing, recipe, step
+#import "../lib.typ": group, ing, pause, qty, recipe, step, timer
 
 #recipe(
   title: "Slow Cooker Venison Chili",
@@ -18,9 +18,12 @@
       ing("ground venison", 2, "lb", aisle: "Meat & Seafood", called: "venison"),
     ),
   )[
-    Heat the oil in the skillet over medium-high. Add the venison and cook,
-    breaking it up with a spatula, until completely browned, *7–10 min*. Drain
-    off excess fat if necessary and move the meat to the slow cooker.
+    - Heat #qty("oil") in the skillet over medium-high.
+    - Add #qty("venison").
+    - Break it up with a spatula as it cooks.
+    #timer("7–10 min")[until completely browned]
+    - Drain off excess fat if necessary.
+    - Move the meat to the slow cooker.
   ],
 
   step(
@@ -46,8 +49,11 @@
       ing("cayenne pepper", 0.5, "tsp", optional: true, aisle: "Spices"),
     ),
   )[
-    Stir the liquids, onion, garlic and spices into the meat. Cover and cook on
-    *High for 3–4 hr* or *Low for 6–8 hr*.
+    - Add the liquids to the meat.
+    - Add #qty("onion") and #qty("garlic").
+    - Add the spices.
+    - Stir and close the lid.
+    #pause("High 3–4 hr or Low 6–8 hr")[Cook with the lid closed.]
   ],
 
   step(
@@ -56,8 +62,10 @@
       ing("warm water", 0.5, "cup", buy: none, called: "water"),
     ),
   )[
-    Stir the masa harina into the warm water in a small bowl. Stir the slurry
-    into the chili, replace the lid and cook *15 min* more.
+    - In a small bowl, stir #qty("masa harina") into #qty("water").
+    - Stir the slurry into the chili.
+    - Replace the lid.
+    #timer("15 min")[more cooking]
   ],
 
   step(
@@ -69,7 +77,7 @@
       ing("crackers or cornbread", prep: "to serve", aisle: "Bakery", called: ("crackers", "cornbread")),
     ),
   )[
-    Top with corn chips, sour cream, green onions and cheddar. Serve with
-    crackers or cornbread.
+    - Top with corn chips, sour cream, green onions and cheddar.
+    - Serve with crackers or cornbread.
   ],
 )

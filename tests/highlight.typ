@@ -1,5 +1,6 @@
 #import "../src/highlight.typ": *
 #import "../src/shopping.typ": ing
+#import "../src/steps.typ": qty
 
 #assert.eq(as-terms(()), ())
 #assert.eq(as-terms("sprouts"), ("sprouts",))
@@ -40,3 +41,35 @@
 // Neighbouring bowls differ, and the palette repeats once exhausted.
 #assert.eq(range(12).map(bowl-color).dedup().len(), 12)
 #assert.eq(bowl-color(12), bowl-color(0))
+
+// An inline amount resolves a term to one measured ingredient a step can see.
+#let measured = (
+  bowl(1, ing("Brussels sprouts", 1, "lb", called: "sprouts")),
+  bowl(2, called: ("spices",),
+    ing("ancho chiles", 2, called: "chiles"),
+    ing("pasilla chiles", 2, called: "chiles"),
+    ing("olive oil", 3, "tbsp", called: "oil"),
+    ing("salt"),
+  ),
+  bowl(3, ing("olive oil", 1, "tbsp", called: "oil")),
+)
+
+#let resolved(step, term) = {
+  let found = find-use(measured, step, term)
+  (found.bowl, found.use.qty, found.use.unit)
+}
+#assert.eq(resolved(2, "oil"), (1, 3, "tbsp"))
+#assert.eq(resolved(2, "Olive  Oil"), (1, 3, "tbsp"))
+#assert.eq(resolved(3, "oil"), (2, 1, "tbsp"))
+#assert.eq(resolved(3, "sprouts"), (0, 1, "lb"))
+
+#let refusal(step, term) = find-use(measured, step, term).at("error", default: "")
+#assert(refusal(1, "oil").contains("no ingredient"))
+#assert(refusal(2, "butter").contains("no ingredient"))
+#assert(refusal(2, "spices").contains("not a single ingredient"))
+#assert(refusal(2, "chiles").contains("not a single ingredient"))
+#assert(refusal(2, "salt").contains("no quantity"))
+#assert(refusal(2, "salt").contains("step 2"))
+
+// An inline amount adds no space of its own to the sentence around it.
+#assert.eq(qty("oil").func(), metadata)

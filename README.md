@@ -20,7 +20,7 @@ just watch gnocchi
 ## Writing a recipe
 
 ```typ
-#import "../lib.typ": group, ing, recipe, step
+#import "../lib.typ": group, ing, qty, recipe, step, timer
 
 #recipe(
   title: "Buttered Toast",
@@ -32,14 +32,20 @@ just watch gnocchi
 
   step(
     group("Bread", ing("sourdough", 2, "slices", aisle: "Bakery")),
-  )[Toast the bread.],
+  )[
+    - Toast the bread.
+    #timer("2 min")[until golden]
+  ],
 
   step(
     group("Topping",
       ing("butter", 1, "tbsp", prep: "softened", aisle: "Dairy & Eggs"),
       ing("flaky salt", aisle: "Spices"),
     ),
-  )[Spread with butter and sprinkle with salt.],
+  )[
+    - Spread with #qty("butter").
+    - Sprinkle with flaky salt.
+  ],
 )
 ```
 
@@ -56,6 +62,23 @@ Each `step` declares the groups it uses, in order, and the template places their
 bowls beside it. List each group on the first step that uses it. A step may have
 any number of groups, including none. A group's name is printed as its bowl's
 title.
+
+### Instructions
+
+Write a step's actions as a list with one action per item. Each prints with a
+checkbox. These go between or after the items:
+
+| Markup | Use |
+|---|---|
+| `#qty("oil")` | An amount and ingredient, such as "3 tbsp oil", inside a sentence |
+| `#timer("3–5 min")[until browned]` | Something to time, with the sign it is done |
+| `#pause("4 hr")[Refrigerate.]` | A long wait where the cook can walk away |
+| `#ahead[start step 10 at *10 min* left.]` | A warning to act before this step ends |
+| `#option("Grill")[ ... ]` | One of several ways to do a step |
+
+`qty` takes the name or a `called` alias of one measured ingredient from this step
+or an earlier one. Compiling fails if the term matches none, several, or one
+without a quantity. A step and its alternatives stay on one page when they fit.
 
 ### Color coding
 

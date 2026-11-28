@@ -1,4 +1,4 @@
-#import "../lib.typ": group, ing, recipe, step
+#import "../lib.typ": group, ing, qty, recipe, step, timer
 
 #recipe(
   title: "Crisp Gnocchi With Brussels Sprouts and Brown Butter",
@@ -15,8 +15,9 @@
       ing("lemon", 1, prep: "zest peeled, chopped (about 2 tsp)", aisle: "Produce", called: "zest"),
     ),
   )[
-    Trim and halve the sprouts. Peel wide strips of zest from the lemon with a
-    vegetable peeler and chop them coarsely.
+    - Trim and halve the sprouts.
+    - Peel wide strips of zest from the lemon with a vegetable peeler.
+    - Coarsely chop the zest.
   ],
 
   step(
@@ -29,10 +30,14 @@
       ing("red-pepper flakes", 0.5, "tsp", aisle: "Spices", called: "pepper flakes"),
     ),
   )[
-    Heat the oil in the skillet over medium-high. Add the sprouts, salt and
-    pepper, and arrange them cut side down in one layer. Scatter the zest on top
-    and leave undisturbed until well browned underneath, *3–5 min*. Stir in the
-    pepper flakes and cook until crisp-tender, *2–3 min*. Move to a medium bowl.
+    - Heat #qty("oil") in the skillet over medium-high.
+    - Add #qty("sprouts"), #qty("salt") and a few grinds of pepper.
+    - Turn the sprouts cut side down in one layer.
+    - Scatter the zest on top and leave undisturbed.
+    #timer("3–5 min")[until well browned underneath]
+    - Stir in #qty("pepper flakes").
+    #timer("2–3 min")[until crisp-tender]
+    - Move to a medium bowl.
   ],
 
   step(
@@ -47,10 +52,14 @@
       ing("black pepper", prep: "generous", aisle: "Spices", called: "pepper"),
     ),
   )[
-    In the same skillet, heat the oil over medium-high. Add the gnocchi, cover,
-    and cook without stirring until golden on one side, *2–4 min*. Add the
-    butter, honey, salt and plenty of pepper. Stir until the butter foams, turns
-    golden and smells nutty, *1–2 min*. Fold in the sprouts to warm through.
+    - Heat #qty("oil") in the same skillet over medium-high.
+    - Break up any stuck gnocchi.
+    - Add #qty("gnocchi") and cover.
+    #timer("2–4 min")[without stirring, until golden on one side]
+    - Add #qty("butter"), #qty("honey"), salt and plenty of pepper.
+    - Stir constantly.
+    #timer("1–2 min")[until the butter foams, turns golden and smells nutty]
+    - Fold in the sprouts to warm through.
   ],
 
   step(
@@ -58,6 +67,6 @@
       ing("Parmesan", prep: "freshly grated", aisle: "Dairy & Eggs"),
     ),
   )[
-    Serve topped with Parmesan.
+    - Serve topped with Parmesan.
   ],
 )

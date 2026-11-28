@@ -1,4 +1,4 @@
-#import "../lib.typ": group, ing, recipe, step
+#import "../lib.typ": group, ing, qty, recipe, step, timer
 
 #recipe(
   title: "Instant Pot Potato Leek Soup",
@@ -21,9 +21,12 @@
       ing("garlic", 3, "clove", prep: "minced", aisle: "Produce"),
     ),
   )[
-    Set the Instant Pot to *Sauté (More)* and wait until it reads HOT, *about
-    8 min*. Add the butter, leeks and salt and cook until softened, *about
-    4 min*. Add the bay leaves, thyme and garlic and sauté *30 sec*.
+    - Set the Instant Pot to *Sauté (More)*.
+    #timer("about 8 min")[until it reads HOT]
+    - Add #qty("butter"), #qty("leeks") and a pinch of salt.
+    #timer("about 4 min")[until the leeks are softened]
+    - Add #qty("bay leaves"), #qty("thyme") and #qty("garlic").
+    #timer("30 sec")[of sautéing]
   ],
 
   step(
@@ -33,9 +36,12 @@
       ing("Yukon gold potatoes", 4, note: "about 1\u{a0}1/2\u{a0}lb", prep: "diced", aisle: "Produce", called: "potatoes"),
     ),
   )[
-    Pour in the stock and fish sauce, add the potatoes and give it a quick stir.
-    Pressure cook on *High for 5 min*, then let the pressure release naturally
-    for *15 min*.
+    - Pour in #qty("stock") and #qty("fish sauce").
+    - Add #qty("potatoes") and give it a quick stir.
+    - Seal the lid.
+    - Pressure cook on *High*.
+    #timer("5 min")[at high pressure]
+    #timer("15 min")[of natural pressure release]
   ],
 
   step(
@@ -44,8 +50,10 @@
       ing("salt", prep: "to taste", aisle: "Spices"),
     ),
   )[
-    Remove the bay leaves and add the cream. For a thicker soup, blend with the
-    immersion blender. Taste and add salt as needed (about 2 large pinches).
+    - Remove the bay leaves.
+    - Add #qty("cream").
+    - For a thicker soup, blend with the immersion blender.
+    - Taste and add salt as needed, about 2 large pinches.
   ],
 
   step(
@@ -54,7 +62,7 @@
       ing("black pepper", prep: "freshly ground, to taste", aisle: "Spices", called: "pepper"),
     ),
   )[
-    Top with green onions (bacon bits, crisp fried leek or fresh herbs also work)
-    and black pepper. Serve at once.
+    - Top with green onions (bacon bits, crisp fried leek or fresh herbs also work).
+    - Add black pepper and serve at once.
   ],
 )

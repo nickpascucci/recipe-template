@@ -24,8 +24,8 @@ pages() {
 }
 
 # "<file> <shopping list page> <total pages>". The shopping list backs the first
-# sheet, even when the method runs onto a second.
-for expected in "examples/gnocchi.typ 2 2" "examples/tacos-al-pastor.typ 2 3" \
+# sheet, even when the method runs onto more.
+for expected in "examples/gnocchi.typ 2 2" "examples/tacos-al-pastor.typ 2 5" \
   "tests/fixtures/crowded.typ 2 2"; do
   read -r file want <<<"$expected"
   result=$(pages "$file" 2>&1)
@@ -33,7 +33,7 @@ for expected in "examples/gnocchi.typ 2 2" "examples/tacos-al-pastor.typ 2 3" \
 done
 
 # Method pages are all front faces, so that their sheets can lie side by side.
-for expected in "examples/tacos-al-pastor.typ [1,3]" "tests/fixtures/overflow.typ [1,3,5,"; do
+for expected in "examples/tacos-al-pastor.typ [1,3,5]" "tests/fixtures/overflow.typ [1,3,5,"; do
   read -r file want <<<"$expected"
   result=$(typst eval --root . --in "$file" \
     '{ import "/tests/alignment.typ": step-pages; step-pages(query(<recipe-anchor>)) }' 2>&1)
@@ -63,6 +63,16 @@ highlights=$(typst eval --root . --in tests/fixtures/highlight.typ \
 # The three bowls are red, blue and yellow.
 want='"Oil:#ffd6d6, dressing:#d6e8ff, pepper flakes:#d6e8ff, lemon:#d6e8ff, oil:#fff1b8"'
 [[ $highlights == "$want" ]] || fail "highlight: want $want, got: $highlights"
+
+# Inline amounts print beside the ingredient in its bowl's color.
+amounts=$(typst eval --root . --in tests/fixtures/qty.typ \
+  '{ import "/tests/text.typ": highlighted; highlighted(query(highlight)) }' 2>&1)
+[[ $amounts == *'3 tbsp oil:#ffd6d6'* ]] ||
+  fail "inline amount: want 3 tbsp oil in red, got: $amounts"
+
+output=$(typst compile --root . -f pdf tests/fixtures/bad-qty.typ /dev/null 2>&1) &&
+  fail "bad amount: compiled successfully"
+[[ $output == *"no ingredient"* ]] || fail "bad amount: missing message: $output"
 
 output=$(typst compile --root . -f pdf tests/fixtures/bad-diet.typ /dev/null 2>&1) &&
   fail "bad diet: compiled successfully"

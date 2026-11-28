@@ -1,6 +1,8 @@
 /// Color coding that ties ingredient mentions in the method to their mise en
 /// place bowl.
 
+#import "quantity.typ": format-qty
+
 #let palette = (
   "#ffd6d6", "#d6e8ff", "#fff1b8", "#d9f2d0", "#ead9ff", "#ffdfbf",
   "#c9f0ee", "#ffd6ee", "#e6e9b8", "#dcdcdc", "#eddccb", "#cfd3ff",
@@ -47,17 +49,46 @@
   "(?i)(?:" + longest-first.map(term-pattern).join("|") + ")"
 }
 
+#let mark(bowl, body) = highlight(
+  fill: bowl-color(bowl),
+  top-edge: "ascender",
+  bottom-edge: "descender",
+  extent: 1pt,
+  radius: 2pt,
+  body,
+)
+
 /// Highlights the mentions in `body`, given the result of `mentions`.
 #let highlight-mentions(body, terms) = {
   let pattern = mention-pattern(terms.keys())
   if pattern == none { return body }
-  show regex(pattern): found => highlight(
-    fill: bowl-color(terms.at(canonical(found.text))),
-    top-edge: "ascender",
-    bottom-edge: "descender",
-    extent: 1pt,
-    radius: 2pt,
-    found,
-  )
+  show regex(pattern): found => mark(terms.at(canonical(found.text)), found)
+  body
+}
+
+/// Resolves a term in `step` to the one measured ingredient it names, as
+/// `(bowl, use)`: the bowl's position and the `ing(..)` value. Returns `(error)`
+/// when no such ingredient exists.
+#let find-use(bowls, step, term) = {
+  let refuse(reason) = (error: "step " + str(step) + ": " + reason + ": " + repr(term))
+  let wanted = canonical(term)
+  let index = mentions(bowls, step).at(wanted, default: none)
+  if index == none { return refuse("no ingredient used so far is called") }
+  let uses = bowls.at(index).items.filter(use => {
+    wanted in ((use.name,) + use.called).map(canonical)
+  })
+  if uses.len() != 1 { return refuse("not a single ingredient") }
+  if uses.first().qty == none { return refuse("no quantity to state for") }
+  (bowl: index, use: uses.first())
+}
+
+/// Replaces each `qty(..)` in a step's `body` with the amount and ingredient.
+#let state-amounts(body, bowls, step) = {
+  show <recipe-qty>: placeholder => {
+    let found = find-use(bowls, step, placeholder.value)
+    assert("error" not in found, message: found.at("error", default: ""))
+    let amount = format-qty(found.use.qty, found.use.unit).replace(" ", "\u{a0}")
+    box(mark(found.bowl)[*#amount*~#placeholder.value])
+  }
   body
 }

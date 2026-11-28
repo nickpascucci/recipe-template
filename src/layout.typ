@@ -2,9 +2,10 @@
 /// of the first.
 
 #import "fit.typ": paginate, pick-fit, pick-paged
-#import "highlight.typ": as-terms, bowl-color, highlight-mentions, mentions
+#import "highlight.typ": as-terms, bowl-color, highlight-mentions, mentions, state-amounts
 #import "quantity.typ": format-qty
 #import "shopping.typ": aggregate, by-aisle, format-amounts, split-columns
+#import "steps.typ": checkbox
 
 /// A mise en place bowl: ingredients that go into the pot together.
 ///
@@ -151,7 +152,13 @@
           columns: (1.8em, 1fr),
           column-gutter: 0.5em,
           text(size: 1.4em, weight: "bold", str(number)),
-          highlight-mentions(current.body, mentions(bowls, number)),
+          {
+            set list(marker: checkbox, body-indent: 0.5em, spacing: 0.55em)
+            highlight-mentions(
+              state-amounts(current.body, bowls, number),
+              mentions(bowls, number),
+            )
+          },
         )
       }),
     ),
@@ -179,7 +186,7 @@
     block(above: 0.65em, breakable: false, grid(
       columns: (1.4em, 1fr),
       column-gutter: 0.5em,
-      box(width: 0.8em, height: 0.8em, stroke: 0.7pt, radius: 1pt),
+      checkbox,
       par(justify: false, leading: 0.4em, {
         if amounts != "" [*#amounts* ]
         item.name

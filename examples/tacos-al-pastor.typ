@@ -1,4 +1,4 @@
-#import "../lib.typ": group, ing, recipe, step
+#import "../lib.typ": ahead, group, ing, option, pause, qty, recipe, step, timer
 
 #recipe(
   title: "Homemade Tacos al Pastor",
@@ -19,10 +19,12 @@
       ing("low-sodium chicken stock", 0.5, "cup", aisle: "Pantry", called: ("stock", "soaking liquid")),
     ),
   )[
-    Toast the chiles in a large saucepan over medium-high, turning now and then,
-    until puffed, pliable, spotted brown and fragrant, *about 5 min*. Add the
-    stock (it should boil at once), pour everything into a small bowl, cover
-    loosely and set aside.
+    - Put the chiles in a large saucepan over medium-high.
+    - Turn them occasionally.
+    #timer("about 5 min")[until puffed, pliable, spotted brown and fragrant]
+    - Add #qty("stock"). It should boil at once.
+    - Pour everything into a small bowl.
+    - Cover loosely and set aside.
   ],
 
   step(
@@ -45,9 +47,14 @@
       ing("sugar", 2, "tsp", aisle: "Pantry"),
     ),
   )[
-    Wipe out the pan and heat the oil until shimmering. Add the spices and stir
-    until fragrant but not browned, *about 30 sec*. Add the chipotle and sauce
-    for *30 sec* more. Stir in the seasoning and take off the heat.
+    - Wipe out the pan.
+    - Heat #qty("oil") until shimmering.
+    - Add the spices and stir.
+    #timer("30 sec")[until fragrant but not browned]
+    - Add #qty("chipotle") and #qty("sauce").
+    #timer("30 sec")[until fragrant]
+    - Stir in the seasoning.
+    - Take the pan off the heat.
   ],
 
   step(
@@ -55,8 +62,11 @@
       ing("garlic", 3, "clove", aisle: "Produce"),
     ),
   )[
-    Blend the pan contents, garlic, chiles and soaking liquid on high until
-    completely smooth, *about 1 min*, scraping down as needed. Cool slightly.
+    - Scrape the pan into a blender.
+    - Add #qty("garlic"), the chiles and the soaking liquid.
+    - Blend on high, scraping down the sides as needed.
+    #timer("about 1 min")[until completely smooth]
+    - This is the *marinade*. Set it aside to cool slightly.
   ],
 
   step(
@@ -64,13 +74,17 @@
       ing("boneless pork loin or sirloin roast", 2, "lb", note: "blade end", aisle: "Meat & Seafood", called: "pork"),
     ),
   )[
-    Slice the pork as thin as possible (freeze *15 min* first if it is soft).
-    One slice at a time, pound inside a split zip-top bag with a heavy skillet or
-    meat pounder to under 1/4 inch. Collect in a large bowl.
+    - If the pork is too soft to slice, freeze it first.
+    #timer("15 min")[to firm up, only if needed]
+    - Slice #qty("pork") as thin as possible.
+    - Split the sides of a heavy zip-top bag.
+    - Put one slice inside and pound it to under 1/4 inch with a heavy skillet or meat pounder.
+    - Move it to a large bowl. Repeat with every slice.
   ],
 
   step[
-    Add the marinade to the bowl and toss by hand until every piece is coated.
+    - Add the marinade to the bowl.
+    - Toss by hand until every piece is coated.
   ],
 
   step(
@@ -78,30 +92,37 @@
       ing("sliced bacon", 8, "oz", aisle: "Meat & Seafood", called: "bacon"),
     ),
   )[
-    Line a disposable loaf pan with bacon, then alternate layers of pork and
-    bacon until the meat is used up; heaping above the rim is fine. Wrap tightly
-    and refrigerate *4–36 hr*.
+    - Line the bottom of the loaf pan with bacon.
+    - Add a layer of marinated pork.
+    - Keep alternating bacon and pork until the meat is used up. Heaping above the rim is fine.
+    - Wrap tightly in plastic.
+    #pause("4–36 hr")[Refrigerate.]
   ],
 
   step[
-    *Indoors:* heat the oven to *275°F*. Unwrap the pan, set it on a foil-lined
-    rimmed sheet and roast until completely tender, *about 4 hr*; expect plenty
-    of dripping fat. Cool slightly, cover with foil and refrigerate *2 hr to
-    overnight*.
+    *Choose one* way to cook.
+    #option("Indoors: oven")[
+      - Heat the oven to *275°F*.
+      - Unwrap the pan and set it on a foil-lined rimmed sheet.
+      - Roast. Expect plenty of dripping fat.
+      #timer("about 4 hr")[until completely tender]
+    ]
+    #option("Outdoors: grill")[
+      - Light half a chimney of charcoal and wait until the coals are mostly gray.
+      - Bank them under one side of the grate, or set one side of a gas grill to low.
+      - Put the unwrapped pan on the cool side and cover the grill.
+      - Hold about *275°F*, adding coals or adjusting burners.
+      #timer("about 4 hr")[until the center reads 180–190°F]
+    ]
+    - Cool slightly, then cover with foil.
+    #pause("2 hr to overnight")[Refrigerate.]
   ],
 
   step[
-    *Outdoors (instead of step 7):* light half a chimney of charcoal and bank the
-    ashed-over coals under one side of the grate, or set one side of a gas grill
-    to low. Cook the unwrapped pan on the cool side, covered, holding about
-    *275°F*, until the center reads *180–190°F*, *about 4 hr*. Cool, cover and
-    chill as above.
-  ],
-
-  step[
-    *To serve:* heat the oven to *350°F*. Unmold the meat, scrape off fat and
-    jellied juices, and keep each separately. Shave the meat as thin as possible
-    into a bowl.
+    - Heat the oven to *350°F*.
+    - Unmold the meat and scrape off the fat and jellied juices.
+    - Save the fat and the juices separately.
+    - Shave the meat as thin as possible into a bowl.
   ],
 
   step(
@@ -109,15 +130,21 @@
       ing("small pineapple", 1, prep: "peeled, cored, quartered lengthwise", aisle: "Produce", called: "pineapple"),
     ),
   )[
-    Melt the reserved fat if solid. Brush it over the pineapple on a foil-lined
-    sheet and roast until completely tender, *about 25 min*. Cool slightly.
+    - If the saved fat is solid, melt it in the microwave or oven.
+    - Put #qty("pineapple") on a foil-lined rimmed sheet.
+    - Brush it with the fat.
+    #ahead[start step 10 when *10 min* remain on this timer.]
+    - Roast.
+    #timer("about 25 min")[until completely tender]
+    - Cool slightly.
   ],
 
   step[
-    *About 10 min* before the pineapple is done, crisp the meat with 1 tbsp of
-    the fat in a large cast-iron or nonstick skillet over medium-high until
-    deeply browned in spots. Add the reserved juices and reduce to a moist glaze.
-    Move to a warm bowl.
+    - Put the meat and *1 tbsp* of the saved fat in a large cast-iron or nonstick skillet.
+    - Heat over medium-high, stirring occasionally, until crisp and deeply browned in spots.
+    - Add any saved juices and toss.
+    - Cook down to a moist glaze.
+    - Move to a warm serving bowl.
   ],
 
   step(
@@ -129,7 +156,9 @@
       ing("limes", (3, 4), prep: "8 wedges each", aisle: "Produce", called: "lime"),
     ),
   )[
-    Chop the pineapple into large chunks. Serve at once with the meat, packed into
-    doubled tortillas with onion, cilantro, salsa and lime.
+    - Chop the pineapple into large chunks.
+    - Warm #qty("tortillas").
+    - Serve at once with the meat, pineapple, onion, cilantro, salsa and lime.
+    - Pack the meat into doubled tortillas.
   ],
 )
