@@ -17,13 +17,15 @@
 #let canonical(term) = lower(term).replace(regex("\s+"), " ")
 
 /// Maps each term a step may mention to the position of its bowl. Terms are the
-/// ingredient names and `called` aliases of bowls used up to and including
-/// `step`; a repeated term belongs to the most recent bowl.
+/// titles, ingredient names and `called` aliases of bowls used up to and
+/// including `step`; a repeated term belongs to the most recent bowl.
 #let mentions(bowls, step) = {
   let terms = (:)
   for (index, bowl) in bowls.enumerate() {
     if bowl.step > step { continue }
-    let names = bowl.called + bowl.items.map(use => (use.name,) + use.called).join(default: ())
+    let title = bowl.at("name", default: none)
+    let ingredients = bowl.items.map(use => (use.name,) + use.called).join(default: ())
+    let names = (title,).filter(name => name != none) + bowl.called + ingredients
     for name in names {
       terms.insert(canonical(name), index)
     }

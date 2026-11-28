@@ -10,7 +10,7 @@
   servings: "6–8",
 
   step(
-    group("Leeks & butter",
+    group("Leek base",
       ing("unsalted butter", 2, "tbsp", aisle: "Dairy & Eggs", called: "butter"),
       ing("large leeks", 2, note: "about 375\u{a0}g", prep: "trimmed, chopped", aisle: "Produce", called: "leeks"),
       ing("salt", prep: "a pinch", aisle: "Spices"),
@@ -23,21 +23,20 @@
   )[
     - Set the Instant Pot to *Sauté (More)*.
     #timer("about 8 min")[until it reads HOT]
-    - Add #qty("butter"), #qty("leeks") and a pinch of salt.
+    - Add the leek base.
     #timer("about 4 min")[until the leeks are softened]
-    - Add #qty("bay leaves"), #qty("thyme") and #qty("garlic").
+    - Add the aromatics.
     #timer("30 sec")[until fragrant]
   ],
 
   step(
-    group("Stock & potatoes",
+    group("Soup base",
       ing("unsalted chicken stock", 4, "cup", aisle: "Pantry", called: "stock"),
       ing("fish sauce", 2, "tbsp", note: "or regular soy sauce", aisle: "Pantry"),
       ing("Yukon gold potatoes", 4, note: "about 1\u{a0}1/2\u{a0}lb", prep: "diced", aisle: "Produce", called: "potatoes"),
     ),
   )[
-    - Pour in #qty("stock") and #qty("fish sauce").
-    - Add #qty("potatoes").
+    - Pour in the soup base.
     - Stir everything together.
     - Seal the lid.
     - Pressure cook on *High*.
@@ -64,8 +63,8 @@
       ing("black pepper", prep: "freshly ground, to taste", aisle: "Spices", called: "pepper"),
     ),
   )[
-    - If you like, top with green onions, bacon bits, crisp fried leek or fresh herbs.
-    - Grind black pepper over the top.
+    - Add the toppings.
+    - If you like, add bacon bits, crisp fried leek or fresh herbs.
     - Serve at once.
   ],
 )

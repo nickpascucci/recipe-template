@@ -39,7 +39,7 @@
       ing("extra-virgin olive oil", 1, "tbsp", aisle: "Pantry", called: "oil"),
       ing("potato gnocchi", 1, "pkg", note: "18\u{a0}oz, shelf-stable or refrigerated", prep: "clumps broken up", aisle: "Pantry", called: "gnocchi"),
     ),
-    group("Butter & honey",
+    group("Seasoned butter",
       ing("unsalted butter", 6, "tbsp", prep: "cut in 6 pieces", aisle: "Dairy & Eggs", called: "butter"),
       ing("honey", 0.5, "tsp", aisle: "Pantry"),
       ing("kosher salt", prep: "to taste", aisle: "Spices", called: "salt"),
@@ -50,7 +50,7 @@
     - Add #qty("gnocchi").
     - Cover the skillet.
     #timer("2–4 min")[without stirring, until golden on one side]
-    - Add #qty("butter"), #qty("honey"), salt and plenty of pepper.
+    - Add the seasoned butter.
     - Stir constantly.
     #timer("1–2 min")[until the butter foams, turns golden and smells nutty]
     - Fold in the sprouts to warm through.

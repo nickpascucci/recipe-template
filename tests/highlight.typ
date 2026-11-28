@@ -6,7 +6,9 @@
 #assert.eq(as-terms("sprouts"), ("sprouts",))
 #assert.eq(as-terms(("zest", "lemon")), ("zest", "lemon"))
 
-#let bowl(step, called: (), ..items) = (step: step, called: called, items: items.pos())
+#let bowl(step, called: (), name: none, ..items) = {
+  (step: step, name: name, called: called, items: items.pos())
+}
 #let bowls = (
   bowl(1, ing("Brussels sprouts", called: "sprouts")),
   bowl(2, called: ("spices",), ing("black pepper", called: "pepper"), ing("olive oil", called: "oil")),
@@ -19,6 +21,12 @@
   "brussels sprouts": 0, "sprouts": 0,
   "spices": 1, "black pepper": 1, "pepper": 1, "olive oil": 1, "oil": 1,
 ))
+// A bowl's title names it without being listed in `called`.
+#assert.eq(
+  mentions((bowl(1, name: "Seasoned butter", ing("butter")),), 1),
+  ("seasoned butter": 0, "butter": 0),
+)
+
 // The most recent bowl claims a repeated term.
 #assert.eq(mentions(bowls, 3).at("oil"), 2)
 #assert.eq(mentions(bowls, 3).at("pepper"), 1)

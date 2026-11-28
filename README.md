@@ -86,13 +86,14 @@ without a quantity. A step and its alternatives stay on one page when they fit.
 ### Color coding
 
 Each bowl has a light fill color, and the method highlights its ingredients in
-the same color. A step highlights an ingredient's `name` plus any `called:`
-words, for bowls used in that step or earlier:
+the same color. A step highlights a bowl's title, and each ingredient's `name`
+plus any `called:` words, for bowls used in that step or earlier. A group takes
+`called:` too, for other words that mean the whole bowl:
 
 ```typ
-group("Spices", called: "spices",
-  ing("brussels sprouts", 1, "lb", called: "sprouts"),
-  ing("limes", 2, called: "lime"),
+group("Aromatics",
+  ing("yellow onion", 1, called: "onion"),
+  ing("garlic cloves", 3, called: "garlic"),
 )
 ```
 
@@ -188,9 +189,11 @@ and write for a cook who:
 
 - Give each list item one action and start it with the verb. Put any condition
   first: "If the pork is soft, freeze it."
-- State amounts where they are used, with `qty`. Declare a separate `ing` for each
-  portion of a divided ingredient so every amount is exact.
-- Name the whole bowl when everything in it goes in together: "Add the spices."
+- Refer to a bowl by its title wherever everything in it goes in together: "Add
+  the aromatics."
+- State the amount of an ingredient added on its own, with `qty`. Declare a
+  separate `ing` for each portion of a divided ingredient so every amount is
+  exact.
 - Name anything you make where you make it ("This is the *marinade*.") and use
   that word every time afterward.
 - Keep everything a step needs within the step. Repeat a short instruction in
@@ -207,8 +210,10 @@ and write for a cook who:
 
 **Ingredients**
 
-- Title each bowl with a noun for its contents, such as "Spices". A verb such as
-  "Heat" reads as an instruction.
+- Title each bowl with a noun for its contents that reads naturally in a step,
+  such as "Spices" or "Leek base". A verb such as "Heat" reads as an instruction.
+- Group ingredients that go in together into one bowl, so its title can stand for
+  all of them.
 - Describe cutting and other preparation in `prep:`, so it can be done before the
   heat is on.
 - List every word the method uses for an ingredient in `called:`, and prefer one

@@ -11,7 +11,7 @@
   servings: "6–8",
 
   step(
-    group("Chiles", called: "chiles",
+    group("Chiles",
       ing("ancho chiles", 2, prep: "stemmed, seeded", aisle: "Pantry"),
       ing("pasilla chiles", 2, note: "or guajillo", prep: "stemmed, seeded", aisle: "Pantry"),
     ),
@@ -31,17 +31,17 @@
     group("Oil",
       ing("vegetable oil", 2, "tsp", aisle: "Pantry", called: "oil"),
     ),
-    group("Spices", called: "spices",
+    group("Spices",
       ing("ground cumin", 1, "tsp", aisle: "Spices", called: "cumin"),
       ing("dried Mexican oregano", 1, "tsp", aisle: "Spices", called: "oregano"),
       ing("achiote", 1, "tbsp", note: "powder or paste", aisle: "Spices"),
     ),
-    group("Chipotle",
+    group("Chipotle mix",
       ing("chipotle chile in adobo", 1,
         buy: ing("chipotle chiles in adobo", 1, "can", aisle: "Pantry"), called: "chipotle"),
       ing("adobo sauce", 2, "tsp", prep: "from the can", buy: none, called: "sauce"),
     ),
-    group("Seasoning", called: "seasoning",
+    group("Seasoning",
       ing("distilled white vinegar", 0.25, "cup", aisle: "Pantry"),
       ing("kosher salt", 2.5, "tsp", aisle: "Spices"),
       ing("sugar", 2, "tsp", aisle: "Pantry"),
@@ -51,7 +51,7 @@
     - Heat #qty("oil") until shimmering.
     - Stir in the spices.
     #timer("30 sec")[until fragrant but not browned]
-    - Add #qty("chipotle") and #qty("sauce").
+    - Add the chipotle mix.
     #timer("30 sec")[until fragrant]
     - Stir in the seasoning.
     - Take the saucepan off the heat.
@@ -94,7 +94,7 @@
       ing("sliced bacon", 8, "oz", aisle: "Meat & Seafood", called: "bacon"),
     ),
   )[
-    - Line the bottom of the loaf pan with a layer from the #qty("bacon").
+    - Line the bottom of the loaf pan with a layer of bacon.
     - Add a layer of marinated pork.
     - Keep alternating until the pork is used up; heaping above the rim is fine.
     - Wrap the *loaf* tightly in plastic.
@@ -156,8 +156,10 @@
   ],
 
   step(
-    group("Tortillas & toppings",
+    group("Tortillas",
       ing("corn tortillas", (32, 48), aisle: "Bakery", called: "tortillas"),
+    ),
+    group("Toppings",
       ing("medium white onion", 1, prep: "finely diced (about 1 cup)", aisle: "Produce", called: "onion"),
       ing("fresh cilantro", 0.5, "cup", prep: "leaves and tender stems, minced", aisle: "Produce", called: "cilantro"),
       ing("salsa verde", 1, "cup", note: "or another salsa", aisle: "Pantry", called: "salsa"),
@@ -166,7 +168,7 @@
   )[
     - Chop the pineapple into large chunks.
     - Warm #qty("tortillas").
-    - Set out #qty("onion"), #qty("cilantro"), #qty("salsa") and #qty("limes").
+    - Set out the toppings.
     - Serve the shavings and pineapple at once.
     - Pack them into doubled tortillas.
   ],

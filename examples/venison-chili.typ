@@ -27,7 +27,7 @@
   ],
 
   step(
-    group("Liquids", called: "liquids",
+    group("Liquids",
       ing("diced tomatoes and green chilies", 1, "can", note: "10\u{a0}oz", aisle: "Pantry"),
       ing("tomato sauce", 1, "can", note: "8\u{a0}oz", aisle: "Pantry"),
       ing("chicken broth", 1, "cup", aisle: "Pantry"),
@@ -37,7 +37,7 @@
       ing("small white onion", 1, prep: "diced", aisle: "Produce", called: "onion"),
       ing("garlic", 3, "clove", prep: "minced (about 1\u{a0}1/2 tsp)", aisle: "Produce"),
     ),
-    group("Spices", called: "spices",
+    group("Spices",
       ing("chili powder", 2, "tbsp", aisle: "Spices"),
       ing("ground cumin", 2, "tsp", aisle: "Spices"),
       ing("brown sugar", 1, "tsp", aisle: "Pantry"),
@@ -50,7 +50,7 @@
     ),
   )[
     - Add the liquids to the venison.
-    - Add #qty("onion") and #qty("garlic").
+    - Add the aromatics.
     - Add the spices.
     - Stir to make the *chili*.
     - Close the lid.
@@ -58,13 +58,13 @@
   ],
 
   step(
-    group("Slurry", called: "slurry",
+    group("Slurry",
       ing("masa harina", 1, "tbsp", aisle: "Pantry"),
       ing("warm water", 0.5, "cup", buy: none),
     ),
   )[
-    - Stir #qty("masa harina") into #qty("warm water") to make the *slurry*.
-    - Stir the slurry into the chili.
+    - Stir the *slurry* together in a small bowl.
+    - Pour the slurry into the chili and stir.
     - Replace the lid.
     #timer("15 min")[until slightly thickened]
   ],
@@ -75,10 +75,12 @@
       ing("sour cream", aisle: "Dairy & Eggs"),
       ing("green onions", prep: "chopped", aisle: "Produce"),
       ing("cheddar cheese", prep: "shredded", aisle: "Dairy & Eggs", called: "cheddar"),
-      ing("crackers", note: "or cornbread", prep: "to serve", aisle: "Bakery", called: "cornbread"),
+    ),
+    group("Sides",
+      ing("crackers", note: "or cornbread", aisle: "Bakery", called: "cornbread"),
     ),
   )[
-    - Top with corn chips, sour cream, green onions and cheddar.
+    - Add the toppings.
     - Serve with crackers or cornbread.
   ],
 )

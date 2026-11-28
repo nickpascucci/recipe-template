@@ -9,8 +9,8 @@
 
 /// A mise en place bowl: ingredients that go into the pot together.
 ///
-/// - name: title printed on the bowl.
-/// - called: words the method uses for the bowl as a whole, e.g. "spices".
+/// - name: title printed on the bowl; the method can refer to the bowl by it.
+/// - called: other words the method uses for the bowl as a whole.
 #let group(name, called: (), ..items) = {
   assert(items.named() == (:), message: "unknown group() argument: " + repr(items.named()))
   (kind: "group", name: name, called: as-terms(called), items: items.pos())
