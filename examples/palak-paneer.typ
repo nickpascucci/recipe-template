@@ -5,7 +5,7 @@
   source: [Dassana Amit, Vegrecipesofindia],
   time: "40 min",
   time-note: "30 min prep · 10 min cook",
-  cost: "TBC",
+  cost: "£5.64",
   equipment: ("Stove", "Large pan", "Large pot", "Blender"),
   diet: "vegetarian",
   servings: "4",

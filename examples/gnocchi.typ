@@ -4,7 +4,7 @@
   title: "Crisp Gnocchi With Brussels Sprouts and Brown Butter",
   source: [Ali Slagle, NYT Cooking],
   time: "20 min",
-  cost: "$12",
+  cost: "£8.31",
   equipment: ("Stove", "12-inch skillet with lid"),
   diet: "vegetarian",
   servings: "4",

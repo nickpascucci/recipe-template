@@ -5,7 +5,7 @@
   source: [Kenny Atkinson, BBC Food],
   time: "Under 1 hr",
   time-note: "Under 30 min prep · 10–30 min cook",
-  cost: "£4.05",
+  cost: "£3.99",
   equipment: ("Stove", "Wide frying pan", "Pot"),
   diet: "vegetarian",
   servings: "4",

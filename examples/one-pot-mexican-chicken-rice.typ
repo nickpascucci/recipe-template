@@ -11,7 +11,7 @@
     wait(10, "rest"),
     active(5, "serve"),
   ),
-  cost: "TBC",
+  cost: "£7.37",
   equipment: ("Oven", "Large ovenproof skillet with lid"),
   diet: "carnivore",
   servings: "5",
