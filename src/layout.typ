@@ -32,6 +32,9 @@
 // to read at the counter.
 #let sizes = range(11).map(step => 16pt - step * 0.5pt)
 
+// The shopping list is read in the hand, so it needs less than the cooking side.
+#let shopping-size = 12pt
+
 #let margins = (x: 0.55in, y: 0.5in)
 
 #let diets = (
@@ -347,9 +350,12 @@
 
     pagebreak()
     [#metadata("shopping") <recipe-shopping>]
-    shopping-side(shopping-heading, aggregate(
-      bowls.map(bowl => bowl.items).join(default: ()),
-    ))
+    {
+      set text(size: shopping-size)
+      shopping-side(shopping-heading, aggregate(
+        bowls.map(bowl => bowl.items).join(default: ()),
+      ))
+    }
 
     for numbers in pages.slice(1) {
       pagebreak(to: "odd")

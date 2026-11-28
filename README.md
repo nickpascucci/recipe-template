@@ -17,6 +17,9 @@ just test     # logic and layout tests
 just watch gnocchi
 ```
 
+Read [Accessibility](#accessibility) before writing a recipe or changing the
+design.
+
 ## Writing a recipe
 
 ```typ
@@ -138,7 +141,7 @@ top to bottom.
 
 A recipe too long either way continues onto more pages with stacked bowls under
 repeated column headings, at the largest size that needs no more pages than 11 pt
-would. The shopping list uses 16 pt. Bold text in a step never wraps, so keep it
+would. The shopping list uses 12 pt. Bold text in a step never wraps, so keep it
 to short phrases such as timings. A step and its bowls stay on the same page
 unless together they are taller than three quarters of a page.
 
@@ -155,3 +158,100 @@ up:
 ```
 
 A one-page recipe uses just the first sheet.
+
+## Accessibility
+
+The goal is a recipe that is easy to follow with little to hold in memory. Design
+and write for a cook who:
+
+- has good color vision,
+- may be short-sighted and read from across a counter, and
+- can keep only a few things in mind at once, and gets interrupted.
+
+### What the template provides
+
+| Need | Provision |
+|---|---|
+| Read at a distance | Atkinson Hyperlegible, designed for low vision, at 11 to 16 pt |
+| Legible amounts | Bold, leading each ingredient, fractions in full-size digits |
+| Find the ingredients | Bowls level with the step that first uses them |
+| Match words to bowls | One fill color per bowl, repeated behind its ingredients in the method |
+| Keep your place | A checkbox for each action and a rule between steps |
+| Notice time | Gray blocks with a clock or pause icon |
+| Look ahead | A dashed "Heads up" block |
+| See the whole recipe | Cooking pages face up, shopping list behind the first sheet |
+| Shop without recall | Combined amounts by aisle, with substitutes and optional items |
+
+### Writing recipes
+
+**Actions**
+
+- Give each list item one action and start it with the verb. Put any condition
+  first: "If the pork is soft, freeze it."
+- State amounts where they are used, with `qty`. Declare a separate `ing` for each
+  portion of a divided ingredient so every amount is exact.
+- Name the whole bowl when everything in it goes in together: "Add the spices."
+- Name anything you make where you make it ("This is the *marinade*.") and use
+  that word every time afterward.
+- Keep everything a step needs within the step. Repeat a short instruction in
+  full where a reference such as "as above" would send the reader back.
+
+**Time**
+
+- Give every timed action a `timer` that says how the cook knows it is done.
+- Use `pause` for any wait long enough to leave the kitchen.
+- Where one step must start during another, put `ahead` before the timer it
+  overlaps.
+- Put alternative methods in one step as `option` blocks, so the numbering stays a
+  single sequence.
+
+**Ingredients**
+
+- Title each bowl with a noun for its contents, such as "Spices". A verb such as
+  "Heat" reads as an instruction.
+- Describe cutting and other preparation in `prep:`, so it can be done before the
+  heat is on.
+- List every word the method uses for an ingredient in `called:`, and prefer one
+  word throughout. An unlisted word gets no highlight.
+- Record substitutes and package weights in `note:`, and use `optional: true`, so
+  both reach the shopping list.
+
+**Text**
+
+- Bold only timings, temperatures, settings and names of things you make. Keep
+  each bold phrase short, because it never wraps.
+- Write fractions as "1 1/2". The font has no glyphs for thirds or eighths.
+
+### Changing the design
+
+- Keep 11 pt as the smallest cooking type. Add a page before shrinking further.
+- Reserve color for ingredient identity. Callouts stay black and gray.
+- Pair every color cue with a second one, such as a title, icon or label.
+- Keep body text at a contrast of at least 4.5:1 against its background.
+- Keep a step and its bowls together on one page.
+- Check that any new symbol exists in the font.
+
+### Checking a recipe
+
+Print at 100% scale, in color, double-sided, then:
+
+1. Stand where you cook and read an amount, a timer and a step number. Remove
+   glasses if you cook without them.
+2. Follow each step using only its row. Note any point where you have to search
+   elsewhere.
+3. Look for each highlighted word's bowl. Note any colors you confuse.
+4. Shop from the back page alone and confirm nothing needed is missing.
+
+### Known limitations
+
+- A highlighted word is tied to its bowl by color alone. The 12 fills are pale,
+  and gray and tan, orange and tan, and red and pink are close. Black-and-white
+  printing loses the link.
+- The tenth bowl color is gray and nearly disappears inside a timer or pause.
+- Preparation and notes on the cooking pages are gray italic, which is harder to
+  read than the surrounding text.
+- The source, time breakdown and header labels print smaller than the cooking
+  text, down to about 8 pt.
+- Later cooking pages carry no title or page number.
+- The rules between steps are faint.
+- A long recipe can need more than two cooking sheets.

@@ -22,14 +22,14 @@
     - Add #qty("venison").
     - Break it up with a spatula as it cooks.
     #timer("7–10 min")[until completely browned]
-    - Drain off excess fat if necessary.
-    - Move the meat to the slow cooker.
+    - If there is excess fat, drain it off.
+    - Move the venison to the slow cooker.
   ],
 
   step(
     group("Liquids", called: "liquids",
-      ing("diced tomatoes and green chilies (10\u{a0}oz)", 1, "can", aisle: "Pantry"),
-      ing("tomato sauce (8\u{a0}oz)", 1, "can", aisle: "Pantry"),
+      ing("diced tomatoes and green chilies", 1, "can", note: "10\u{a0}oz", aisle: "Pantry"),
+      ing("tomato sauce", 1, "can", note: "8\u{a0}oz", aisle: "Pantry"),
       ing("chicken broth", 1, "cup", aisle: "Pantry"),
       ing("Worcestershire sauce", 1, "tbsp", aisle: "Pantry"),
     ),
@@ -49,23 +49,24 @@
       ing("cayenne pepper", 0.5, "tsp", optional: true, aisle: "Spices"),
     ),
   )[
-    - Add the liquids to the meat.
+    - Add the liquids to the venison.
     - Add #qty("onion") and #qty("garlic").
     - Add the spices.
-    - Stir and close the lid.
+    - Stir to make the *chili*.
+    - Close the lid.
     #pause("High 3–4 hr or Low 6–8 hr")[Cook with the lid closed.]
   ],
 
   step(
     group("Slurry", called: "slurry",
       ing("masa harina", 1, "tbsp", aisle: "Pantry"),
-      ing("warm water", 0.5, "cup", buy: none, called: "water"),
+      ing("warm water", 0.5, "cup", buy: none),
     ),
   )[
-    - In a small bowl, stir #qty("masa harina") into #qty("water").
+    - Stir #qty("masa harina") into #qty("warm water") to make the *slurry*.
     - Stir the slurry into the chili.
     - Replace the lid.
-    #timer("15 min")[more cooking]
+    #timer("15 min")[until slightly thickened]
   ],
 
   step(
@@ -74,7 +75,7 @@
       ing("sour cream", aisle: "Dairy & Eggs"),
       ing("green onions", prep: "chopped", aisle: "Produce"),
       ing("cheddar cheese", prep: "shredded", aisle: "Dairy & Eggs", called: "cheddar"),
-      ing("crackers or cornbread", prep: "to serve", aisle: "Bakery", called: ("crackers", "cornbread")),
+      ing("crackers", note: "or cornbread", prep: "to serve", aisle: "Bakery", called: "cornbread"),
     ),
   )[
     - Top with corn chips, sour cream, green onions and cheddar.

@@ -10,42 +10,36 @@
   servings: "4",
 
   step(
-    group("Sprouts & zest",
-      ing("brussels sprouts", 1, "lb", note: "or broccoli, cauliflower or cabbage", prep: "trimmed, halved", aisle: "Produce", called: "sprouts"),
-      ing("lemon", 1, prep: "zest peeled, chopped (about 2 tsp)", aisle: "Produce", called: "zest"),
-    ),
-  )[
-    - Trim and halve the sprouts.
-    - Peel wide strips of zest from the lemon with a vegetable peeler.
-    - Coarsely chop the zest.
-  ],
-
-  step(
-    group("Sear",
+    group("Oil & seasoning",
       ing("extra-virgin olive oil", 3, "tbsp", aisle: "Pantry", called: "oil"),
       ing("kosher salt", 0.5, "tsp", aisle: "Spices", called: "salt"),
       ing("black pepper", prep: "a few grinds", aisle: "Spices", called: "pepper"),
     ),
-    group("Heat",
+    group("Sprouts & zest",
+      ing("brussels sprouts", 1, "lb", note: "or broccoli, cauliflower or cabbage", prep: "trimmed, halved", aisle: "Produce", called: "sprouts"),
+      ing("lemon zest", 2, "tsp", prep: "from 1 lemon, peeled in wide strips with a vegetable peeler, coarsely chopped", called: "zest",
+        buy: ing("lemon", 1, aisle: "Produce")),
+    ),
+    group("Pepper flakes",
       ing("red-pepper flakes", 0.5, "tsp", aisle: "Spices", called: "pepper flakes"),
     ),
   )[
     - Heat #qty("oil") in the skillet over medium-high.
     - Add #qty("sprouts"), #qty("salt") and a few grinds of pepper.
     - Turn the sprouts cut side down in one layer.
-    - Scatter the zest on top and leave undisturbed.
-    #timer("3–5 min")[until well browned underneath]
+    - Scatter #qty("zest") over the top.
+    #timer("3–5 min")[without stirring, until well browned underneath]
     - Stir in #qty("pepper flakes").
     #timer("2–3 min")[until crisp-tender]
-    - Move to a medium bowl.
+    - Move the sprouts to a medium bowl.
   ],
 
   step(
     group("Gnocchi",
       ing("extra-virgin olive oil", 1, "tbsp", aisle: "Pantry", called: "oil"),
-      ing("potato gnocchi (18\u{a0}oz)", 1, "pkg", note: "shelf-stable or refrigerated", prep: "clumps broken up", aisle: "Pantry", called: "gnocchi"),
+      ing("potato gnocchi", 1, "pkg", note: "18\u{a0}oz, shelf-stable or refrigerated", prep: "clumps broken up", aisle: "Pantry", called: "gnocchi"),
     ),
-    group("Brown butter",
+    group("Butter & honey",
       ing("unsalted butter", 6, "tbsp", prep: "cut in 6 pieces", aisle: "Dairy & Eggs", called: "butter"),
       ing("honey", 0.5, "tsp", aisle: "Pantry"),
       ing("kosher salt", prep: "to taste", aisle: "Spices", called: "salt"),
@@ -53,8 +47,8 @@
     ),
   )[
     - Heat #qty("oil") in the same skillet over medium-high.
-    - Break up any stuck gnocchi.
-    - Add #qty("gnocchi") and cover.
+    - Add #qty("gnocchi").
+    - Cover the skillet.
     #timer("2–4 min")[without stirring, until golden on one side]
     - Add #qty("butter"), #qty("honey"), salt and plenty of pepper.
     - Stir constantly.
@@ -63,7 +57,7 @@
   ],
 
   step(
-    group("Serve",
+    group("Parmesan",
       ing("Parmesan", prep: "freshly grated", aisle: "Dairy & Eggs"),
     ),
   )[
