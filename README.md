@@ -225,7 +225,8 @@ and write for a cook who:
 
 - Bold only timings, temperatures, settings and names of things you make. Keep
   each bold phrase short, because it never wraps.
-- Write fractions as "1 1/2". The font has no glyphs for thirds or eighths.
+- Write fractions as "1 1/2". Typst sets them with the font's `frac` feature
+  where the font has a glyph (1/2, 1/4, 3/4). Thirds and eighths stay as typed.
 
 ### Changing the design
 

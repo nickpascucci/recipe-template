@@ -35,6 +35,9 @@
 // The shopping list is read in the hand, so it needs less than the cooking side.
 #let shopping-size = 12pt
 
+// OpenType features for fractions. Typst leaves text unchanged where the font has no glyph.
+#let fraction-features = ("frac",)
+
 #let margins = (x: 0.55in, y: 0.5in)
 
 #let diets = (
@@ -282,7 +285,7 @@
 
   set document(title: title)
   set page(paper: paper, margin: margins)
-  set text(font: font, size: sizes.first(), lang: "en")
+  set text(font: font, features: fraction-features, size: sizes.first(), lang: "en")
 
   let shopping-heading = {
     block(below: 0.9em, text(size: 2em, weight: "bold")[Shopping List])
