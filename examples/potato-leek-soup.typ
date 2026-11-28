@@ -1,7 +1,7 @@
 #import "../lib.typ": group, ing, pause, qty, recipe, step, timer
 
 #recipe(
-  title: "Instant Pot Potato Leek Soup",
+  title: "Instant Pot Potato & Leek Soup",
   source: [Amy + Jacky, PressureCookRecipes.com],
   time: "50 min",
   cost: "$12",

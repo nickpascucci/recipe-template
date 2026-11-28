@@ -1,7 +1,7 @@
 #import "../lib.typ": ahead, group, ing, qty, recipe, step, timer
 
 #recipe(
-  title: "Easy Mushroom Stroganoff",
+  title: "Mushroom Stroganoff",
   source: [Kenny Atkinson, BBC Food],
   time: "Under 1 hr",
   time-note: "Under 30 min prep · 10–30 min cook",
@@ -41,7 +41,7 @@
 
   step(
     group("Seasoning",
-      ing("English mustard", 0.5, "tsp", aisle: "Pantry", called: "mustard"),
+      ing("English mustard", 2.0, "tsp", aisle: "Pantry", called: "mustard"),
       ing("paprika", 1, "tsp", aisle: "Spices"),
     ),
     group("Stock",
