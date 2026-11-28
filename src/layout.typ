@@ -1,10 +1,16 @@
 /// Page layout: a cooking side followed by a shopping list on a reverse face.
 
+#import "highlight.typ": as-terms, bowl-color, highlight-mentions, mentions
 #import "quantity.typ": format-qty
 #import "shopping.typ": aggregate, by-aisle, format-amounts, split-columns
 
 /// A mise en place bowl: ingredients that go into the pot together.
-#let group(name, ..items) = (kind: "group", name: name, items: items.pos())
+///
+/// - called: words the method uses for the bowl as a whole, e.g. "spices".
+#let group(name, called: (), ..items) = {
+  assert(items.named() == (:), message: "unknown group() argument: " + repr(items.named()))
+  (kind: "group", name: name, called: as-terms(called), items: items.pos())
+}
 
 /// A recipe step: the groups it uses (in order of use), then its instructions.
 #let step(..args) = {
@@ -76,7 +82,8 @@
 #let bowl-card(bowl) = block(
   width: 100%,
   breakable: false,
-  stroke: 0.6pt + rule-color,
+  fill: bowl.color,
+  stroke: 0.6pt + bowl.color.darken(20%),
   radius: 3pt,
   inset: 0.5em,
   {
@@ -92,13 +99,13 @@
   },
 )
 
-#let method(steps) = {
+#let method(steps, bowls) = {
   for (index, current) in steps.enumerate() {
     block(width: 100%, breakable: false, above: 0.7em, grid(
       columns: (1.8em, 1fr, 3.2em),
       column-gutter: 0.5em,
       text(size: 1.4em, weight: "bold", str(index + 1)),
-      current.body,
+      highlight-mentions(current.body, mentions(bowls, index + 1)),
       align(right, current.letters.map(badge).join(" ")),
     ))
   }
@@ -179,7 +186,7 @@
     for g in current.groups {
       let letter = numbering("A", bowls.len() + 1)
       letters.push(letter)
-      bowls.push((..g, letter: letter, step: index + 1))
+      bowls.push((..g, letter: letter, color: bowl-color(bowls.len()), step: index + 1))
     }
     lettered.push((..current, letters: letters))
   }
@@ -205,7 +212,7 @@
       ..bowls.map(bowl-card),
     )
     section("Method")
-    method(lettered)
+    method(lettered, bowls)
   }
 
   set document(title: title)

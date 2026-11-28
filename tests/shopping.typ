@@ -3,9 +3,10 @@
 #let summary(..ingredients) = aggregate(ingredients.pos()).map(item => (item.name, format-amounts(item)))
 
 #assert.eq(ing("olive oil", 3, "tablespoons"), (
-  name: "olive oil", qty: 3, unit: "tbsp", prep: none, aisle: none, buy: auto,
+  name: "olive oil", qty: 3, unit: "tbsp", prep: none, aisle: none, buy: auto, called: (),
 ))
 #assert.eq(ing("lemon", 1).unit, none)
+#assert.eq(ing("lemon", called: "zest").called, ("zest",))
 #assert.eq(ing("Parmesan").qty, none)
 
 // Same item and unit adds up; names match regardless of case.

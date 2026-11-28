@@ -11,12 +11,12 @@
   servings: "6–8",
 
   step(
-    group("Chiles",
+    group("Chiles", called: "chiles",
       ing("ancho chiles", 2, prep: "stemmed, seeded", aisle: "Pantry"),
       ing("pasilla or guajillo chiles", 2, prep: "stemmed, seeded", aisle: "Pantry"),
     ),
     group("Soak",
-      ing("low-sodium chicken stock", 0.5, "cup", aisle: "Pantry"),
+      ing("low-sodium chicken stock", 0.5, "cup", aisle: "Pantry", called: ("stock", "soaking liquid")),
     ),
   )[
     Toast the chiles in a large saucepan over medium-high, turning now and then,
@@ -27,19 +27,19 @@
 
   step(
     group("Oil",
-      ing("vegetable oil", 2, "tsp", aisle: "Pantry"),
+      ing("vegetable oil", 2, "tsp", aisle: "Pantry", called: "oil"),
     ),
-    group("Spices",
-      ing("ground cumin", 1, "tsp", aisle: "Spices"),
-      ing("dried Mexican oregano", 1, "tsp", aisle: "Spices"),
-      ing("achiote powder or paste", 1, "tbsp", aisle: "Spices"),
+    group("Spices", called: "spices",
+      ing("ground cumin", 1, "tsp", aisle: "Spices", called: "cumin"),
+      ing("dried Mexican oregano", 1, "tsp", aisle: "Spices", called: "oregano"),
+      ing("achiote powder or paste", 1, "tbsp", aisle: "Spices", called: "achiote"),
     ),
     group("Chipotle",
       ing("chipotle chile in adobo", 1,
-        buy: ing("chipotle chiles in adobo", 1, "can", aisle: "Pantry")),
-      ing("adobo sauce", 2, "tsp", prep: "from the can", buy: none),
+        buy: ing("chipotle chiles in adobo", 1, "can", aisle: "Pantry"), called: "chipotle"),
+      ing("adobo sauce", 2, "tsp", prep: "from the can", buy: none, called: "sauce"),
     ),
-    group("Seasoning",
+    group("Seasoning", called: "seasoning",
       ing("distilled white vinegar", 0.25, "cup", aisle: "Pantry"),
       ing("kosher salt", 2.5, "tsp", aisle: "Spices"),
       ing("sugar", 2, "tsp", aisle: "Pantry"),
@@ -61,7 +61,7 @@
 
   step(
     group("Pork",
-      ing("boneless pork loin or sirloin roast", 2, "lb", prep: "blade end", aisle: "Meat & Seafood"),
+      ing("boneless pork loin or sirloin roast", 2, "lb", prep: "blade end", aisle: "Meat & Seafood", called: "pork"),
     ),
   )[
     Slice the pork as thin as possible (freeze *15 min* first if it is soft).
@@ -75,7 +75,7 @@
 
   step(
     group("Layer",
-      ing("sliced bacon", 8, "oz", aisle: "Meat & Seafood"),
+      ing("sliced bacon", 8, "oz", aisle: "Meat & Seafood", called: "bacon"),
     ),
   )[
     Line a disposable loaf pan with bacon, then alternate layers of pork and
@@ -106,7 +106,7 @@
 
   step(
     group("Pineapple",
-      ing("small pineapple", 1, prep: "peeled, cored, quartered lengthwise", aisle: "Produce"),
+      ing("small pineapple", 1, prep: "peeled, cored, quartered lengthwise", aisle: "Produce", called: "pineapple"),
     ),
   )[
     Melt the reserved fat if solid. Brush it over the pineapple on a foil-lined
@@ -122,11 +122,11 @@
 
   step(
     group("Tacos",
-      ing("corn tortillas", (32, 48), prep: "warmed", aisle: "Bakery"),
-      ing("medium white onion", 1, prep: "finely diced (about 1 cup)", aisle: "Produce"),
-      ing("fresh cilantro", 0.5, "cup", prep: "leaves and tender stems, minced", aisle: "Produce"),
-      ing("salsa verde", 1, "cup", prep: "or another salsa", aisle: "Pantry"),
-      ing("limes", (3, 4), prep: "8 wedges each", aisle: "Produce"),
+      ing("corn tortillas", (32, 48), prep: "warmed", aisle: "Bakery", called: "tortillas"),
+      ing("medium white onion", 1, prep: "finely diced (about 1 cup)", aisle: "Produce", called: "onion"),
+      ing("fresh cilantro", 0.5, "cup", prep: "leaves and tender stems, minced", aisle: "Produce", called: "cilantro"),
+      ing("salsa verde", 1, "cup", prep: "or another salsa", aisle: "Pantry", called: "salsa"),
+      ing("limes", (3, 4), prep: "8 wedges each", aisle: "Produce", called: "lime"),
     ),
   )[
     Chop the pineapple into large chunks. Serve at once with the meat, packed into

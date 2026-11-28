@@ -1,5 +1,6 @@
 /// Ingredient records and their aggregation into a shopping list.
 
+#import "highlight.typ": as-terms
 #import "quantity.typ": format-qty, normalize-unit
 
 /// One use of an ingredient.
@@ -10,7 +11,9 @@
 /// - aisle: shopping list section, e.g. "Produce".
 /// - buy: `auto` shops for this ingredient as written, `none` leaves it off
 ///   the list, and another `ing(..)` is listed in its place.
-#let ing(name, ..amount, prep: none, aisle: none, buy: auto) = {
+/// - called: other words the method uses for it (string or array); mentions are
+///   highlighted in the bowl's color, as is `name`.
+#let ing(name, ..amount, prep: none, aisle: none, buy: auto, called: ()) = {
   assert(amount.named() == (:), message: "unknown ing() argument: " + repr(amount.named()))
   let positional = amount.pos()
   assert(positional.len() <= 2, message: "ing() takes at most a quantity and a unit: " + name)
@@ -33,6 +36,7 @@
     prep: prep,
     aisle: aisle,
     buy: buy,
+    called: as-terms(called),
   )
 }
 

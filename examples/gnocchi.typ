@@ -11,8 +11,8 @@
 
   step(
     group("Sprouts & zest",
-      ing("brussels sprouts", 1, "lb", prep: "trimmed, halved", aisle: "Produce"),
-      ing("lemon", 1, prep: "zest peeled, chopped (about 2 tsp)", aisle: "Produce"),
+      ing("brussels sprouts", 1, "lb", prep: "trimmed, halved", aisle: "Produce", called: "sprouts"),
+      ing("lemon", 1, prep: "zest peeled, chopped (about 2 tsp)", aisle: "Produce", called: "zest"),
     ),
   )[
     Trim and halve the sprouts. Peel wide strips of zest from the lemon with a
@@ -21,12 +21,12 @@
 
   step(
     group("Sear",
-      ing("extra-virgin olive oil", 3, "tbsp", aisle: "Pantry"),
-      ing("kosher salt", 0.5, "tsp", aisle: "Spices"),
-      ing("black pepper", prep: "a few grinds", aisle: "Spices"),
+      ing("extra-virgin olive oil", 3, "tbsp", aisle: "Pantry", called: "oil"),
+      ing("kosher salt", 0.5, "tsp", aisle: "Spices", called: "salt"),
+      ing("black pepper", prep: "a few grinds", aisle: "Spices", called: "pepper"),
     ),
     group("Heat",
-      ing("red-pepper flakes", 0.5, "tsp", aisle: "Spices"),
+      ing("red-pepper flakes", 0.5, "tsp", aisle: "Spices", called: "pepper flakes"),
     ),
   )[
     Heat the oil in the skillet over medium-high. Add the sprouts, salt and
@@ -37,14 +37,14 @@
 
   step(
     group("Gnocchi",
-      ing("extra-virgin olive oil", 1, "tbsp", aisle: "Pantry"),
-      ing("potato gnocchi (18 oz)", 1, "pkg", prep: "clumps broken up", aisle: "Pantry"),
+      ing("extra-virgin olive oil", 1, "tbsp", aisle: "Pantry", called: "oil"),
+      ing("potato gnocchi (18 oz)", 1, "pkg", prep: "clumps broken up", aisle: "Pantry", called: "gnocchi"),
     ),
     group("Brown butter",
-      ing("unsalted butter", 6, "tbsp", prep: "cut in 6 pieces", aisle: "Dairy & Eggs"),
+      ing("unsalted butter", 6, "tbsp", prep: "cut in 6 pieces", aisle: "Dairy & Eggs", called: "butter"),
       ing("honey", 0.5, "tsp", aisle: "Pantry"),
-      ing("kosher salt", prep: "to taste", aisle: "Spices"),
-      ing("black pepper", prep: "generous", aisle: "Spices"),
+      ing("kosher salt", prep: "to taste", aisle: "Spices", called: "salt"),
+      ing("black pepper", prep: "generous", aisle: "Spices", called: "pepper"),
     ),
   )[
     In the same skillet, heat the oil over medium-high. Add the gnocchi, cover,

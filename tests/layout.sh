@@ -33,6 +33,12 @@ else
   fail "overflow: $result"
 fi
 
+highlights=$(typst eval --root . --in tests/fixtures/highlight.typ \
+  'query(highlight).map(h => h.body.text + ":" + h.fill.to-hex()).join(", ")' 2>&1)
+# Bowls A, B and C are red, blue and yellow.
+want='"Oil:#ffd6d6, dressing:#d6e8ff, pepper flakes:#d6e8ff, lemon:#d6e8ff, oil:#fff1b8"'
+[[ $highlights == "$want" ]] || fail "highlight: want $want, got: $highlights"
+
 output=$(typst compile --root . -f pdf tests/fixtures/bad-diet.typ /dev/null 2>&1) &&
   fail "bad diet: compiled successfully"
 [[ $output == *"diet must be"* ]] || fail "bad diet: missing validation message: $output"

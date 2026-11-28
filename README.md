@@ -54,6 +54,24 @@ Each `step` declares the groups it uses, in order. The template letters them
 A, B, C… and prints them in that order, reading left to right, with the step
 number on each card. A step may have any number of groups, including none.
 
+### Color coding
+
+Each bowl has a light fill color, and the method highlights its ingredients in
+the same color. A step highlights an ingredient's `name` plus any `called:`
+words, for bowls used in that step or earlier:
+
+```typ
+group("Spices", called: "spices",
+  ing("brussels sprouts", 1, "lb", called: "sprouts"),
+  ing("limes", 2, called: "lime"),
+)
+```
+
+Matching ignores case and covers whole words, so list plurals and short forms in
+`called:`. The longest match wins, and a word shared by two bowls takes the color
+of the most recent one. Twelve colors repeat in order; the bowl letters remain
+the unambiguous reference, including on black-and-white printers.
+
 ### `recipe`
 
 | Argument | Meaning |
