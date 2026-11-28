@@ -91,6 +91,14 @@ output=$(typst compile --root . -f pdf tests/fixtures/bad-timeline.typ /dev/null
   fail "bad timeline: compiled successfully"
 [[ $output == *"active(..) and wait(..)"* ]] || fail "bad timeline: missing message: $output"
 
+# A cooking page with another after it says so at its foot.
+for expected in "examples/tacos-al-pastor.typ [1,3]" "examples/one-pot-mexican-chicken-rice.typ [1]" \
+  "examples/gnocchi.typ []"; do
+  read -r file want <<<"$expected"
+  result=$(typst eval --root . --in "$file" 'query(<recipe-continued>).map(m => m.location().page())' 2>&1)
+  [[ $result == "$want" ]] || fail "$file: want continued markers on pages $want, got: $result"
+done
+
 output=$(typst compile --root . -f pdf tests/fixtures/bad-qty.typ /dev/null 2>&1) &&
   fail "bad amount: compiled successfully"
 [[ $output == *"no ingredient"* ]] || fail "bad amount: missing message: $output"

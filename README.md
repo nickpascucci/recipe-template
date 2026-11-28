@@ -184,7 +184,8 @@ up:
   back    [ shopping list ]   [ blank     ]
 ```
 
-A one-page recipe uses just the first sheet.
+A one-page recipe uses just the first sheet. A cooking page with more steps on a
+later sheet says "Continued" with an arrow at its bottom right.
 
 ## Accessibility
 

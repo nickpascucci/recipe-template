@@ -28,6 +28,12 @@
   polygon(fill: black, (0.08em, 0.04em), (0.96em, 0.48em), (0.08em, 0.92em)),
 )
 
+// Drawn, as Atkinson Hyperlegible has no arrow glyph. Sits at x-height.
+#let arrow = box(width: 1em, height: 0.7em, {
+  place(line(start: (0.08em, 0.35em), end: (0.6em, 0.35em), stroke: 0.13em))
+  place(polygon(fill: black, (0.52em, 0.08em), (0.95em, 0.35em), (0.52em, 0.62em)))
+})
+
 // Background of the callouts that mark time passing.
 #let shade = luma(225)
 

@@ -5,7 +5,7 @@
 #import "highlight.typ": as-terms, assign-colors, highlight-mentions, mentions, named-bowls, palette, state-amounts
 #import "quantity.typ": format-qty
 #import "shopping.typ": aggregate, by-aisle, format-amounts, split-columns
-#import "steps.typ": checkbox
+#import "steps.typ": arrow, checkbox
 #import "timeline.typ": check as check-timeline, strip as timeline-strip, summary, summary-text
 
 /// A mise en place bowl: ingredients that go into the pot together.
@@ -89,6 +89,12 @@
     }
   })
 }
+
+// At the foot of a cooking page with another after it, in the bottom margin.
+#let continued(size) = place(bottom + right, dy: margins.y / 2, {
+  [#metadata(none)<recipe-continued>]
+  text(size: size, weight: "bold")[Continued #arrow]
+})
 
 #let ingredient-line(use) = {
   let amount = format-qty(use.qty, use.unit)
@@ -377,6 +383,7 @@
     }
 
     cooking-page(fit, pages.first(), true)
+    if pages.len() > 1 { continued(fit.size) }
 
     pagebreak()
     [#metadata("shopping") <recipe-shopping>]
@@ -387,9 +394,10 @@
       ))
     }
 
-    for numbers in pages.slice(1) {
+    for (index, numbers) in pages.enumerate().slice(1) {
       pagebreak(to: "odd")
       cooking-page(fit, numbers, false)
+      if index < pages.len() - 1 { continued(fit.size) }
     }
   }
 }
