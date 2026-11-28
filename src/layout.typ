@@ -1,11 +1,14 @@
-/// Page layout: a cooking side followed by a shopping list on a reverse face.
+/// Page layout: cooking pages on front faces, with a shopping list on the back
+/// of the first.
 
+#import "fit.typ": paginate, pick-fit
 #import "highlight.typ": as-terms, bowl-color, highlight-mentions, mentions
 #import "quantity.typ": format-qty
 #import "shopping.typ": aggregate, by-aisle, format-amounts, split-columns
 
 /// A mise en place bowl: ingredients that go into the pot together.
 ///
+/// - name: title printed on the bowl.
 /// - called: words the method uses for the bowl as a whole, e.g. "spices".
 #let group(name, called: (), ..items) = {
   assert(items.named() == (:), message: "unknown group() argument: " + repr(items.named()))
@@ -24,8 +27,11 @@
   (kind: "step", groups: positional, body: body)
 }
 
-// Cooking side type sizes, largest first; the first that fits one page is used.
-#let sizes = (12pt, 11.5pt, 11pt, 10.5pt, 10pt, 9.5pt, 9pt, 8.5pt, 8pt)
+// Cooking side type sizes, largest first. The last is the smallest comfortable
+// to read at the counter.
+#let sizes = (12pt, 11.5pt, 11pt)
+
+#let margins = (x: 0.55in, y: 0.5in)
 
 #let diets = (
   vegetarian: (label: "Vegetarian", color: rgb("#2f6b34")),
@@ -79,6 +85,9 @@
   })
 }
 
+// Marks where a bowl or step landed, for placement checks.
+#let anchor(kind, step) = [#metadata((kind: kind, step: step)) <recipe-anchor>]
+
 #let bowl-card(bowl) = block(
   width: 100%,
   breakable: false,
@@ -87,29 +96,74 @@
   radius: 3pt,
   inset: 0.5em,
   {
-    block(below: 0.6em, grid(
-      columns: (auto, 1fr, auto),
-      column-gutter: 0.5em,
-      badge(bowl.letter),
-      strong(bowl.name),
-      text(size: 0.8em, fill: muted)[step #bowl.step],
-    ))
+    anchor("bowl", bowl.step)
+    block(below: 0.6em, strong(bowl.name))
     set par(leading: 0.45em, spacing: 0.5em)
     bowl.items.map(ingredient-line).join()
   },
 )
 
-#let method(steps, bowls) = {
-  for (index, current) in steps.enumerate() {
-    block(width: 100%, breakable: false, above: 0.7em, grid(
-      columns: (1.8em, 1fr, 3.2em),
-      column-gutter: 0.5em,
-      text(size: 1.4em, weight: "bold", str(index + 1)),
-      highlight-mentions(current.body, mentions(bowls, index + 1)),
-      align(right, current.letters.map(badge).join(" ")),
-    ))
-  }
+// Width of the mise en place column, and of that column in a row where bowls sit
+// two abreast.
+#let mise-width = 36%
+#let wide-mise-width = 52%
+
+// Three tracks, so that a row's bowls may take one (narrow) or two (wide) and
+// its instructions take the rest.
+#let method-grid(bowl-columns, ..args) = grid(
+  columns: (
+    mise-width,
+    if bowl-columns == 2 { wide-mise-width - mise-width - 1em } else { 0pt },
+    1fr,
+  ),
+  column-gutter: 1em,
+  inset: (y: 0.35em),
+  ..args,
+)
+
+// The bowls a step introduces, beside its instructions. With two bowl columns,
+// a step with several bowls widens its row and places them two abreast.
+#let step-row(number, current, bowls, bowl-columns, breakable) = {
+  let cards = bowls.filter(bowl => bowl.step == number).map(bowl-card)
+  let wide = bowl-columns == 2 and cards.len() > 1
+  (
+    grid.cell(
+      colspan: if wide { 2 } else { 1 },
+      breakable: breakable,
+      if wide {
+        grid(columns: (1fr, 1fr), gutter: 0.4em, ..cards)
+      } else {
+        cards.join(default: [])
+      },
+    ),
+    grid.cell(
+      colspan: if wide { 1 } else { 2 },
+      breakable: breakable,
+      // The inset matches a bowl card's so that first lines sit level.
+      block(width: 100%, breakable: false, inset: (y: 0.5em), {
+        anchor("step", number)
+        grid(
+          columns: (1.8em, 1fr),
+          column-gutter: 0.5em,
+          text(size: 1.4em, weight: "bold", str(number)),
+          highlight-mentions(current.body, mentions(bowls, number)),
+        )
+      }),
+    ),
+  )
 }
+
+// One row per numbered step. `tall(row)` reports whether a row must be allowed
+// to break across pages.
+#let method(numbers, steps, bowls, bowl-columns, tall) = block(above: 1.1em, method-grid(
+  bowl-columns,
+  stroke: (_, y) => if y > 0 and y < numbers.len() { (bottom: 0.5pt + rule-color) },
+  grid.header(section("Mise en place"), grid.cell(colspan: 2, section("Method"))),
+  ..numbers.map(number => {
+    let row(breakable) = step-row(number, steps.at(number - 1), bowls, bowl-columns, breakable)
+    row(tall(row(true)))
+  }).join(default: ()),
+))
 
 #let aisle-block(aisle, entries, breakable) = block(width: 100%, breakable: breakable, below: 1.4em, {
   section(aisle)
@@ -152,9 +206,12 @@
 /// - diet: "vegetarian" or "carnivore".
 /// - steps: `step(..)` values in cooking order.
 ///
-/// The cooking side shrinks its type to fit one page, and the shopping list
-/// always starts on an even page so that duplex printing puts it on a reverse
-/// face.
+/// The cooking side shrinks its type, then places bowls two abreast, to fit one
+/// page. A longer recipe runs onto further pages at a readable size.
+///
+/// Print double-sided. The shopping list is always page 2, backing the first
+/// sheet, and further cooking pages start on odd pages, so every cooking page
+/// can lie face up.
 #let recipe(
   title: none,
   source: none,
@@ -178,17 +235,12 @@
   assert(type(equipment) == array, message: "equipment must be an array, e.g. (\"Stove\",)")
   assert(steps.named() == (:), message: "unknown recipe() argument: " + repr(steps.named()))
 
-  // Letter the bowls in order of use and record which step each belongs to.
+  // Color the bowls in order of use and record which step each belongs to.
   let bowls = ()
-  let lettered = ()
   for (index, current) in steps.pos().enumerate() {
-    let letters = ()
     for g in current.groups {
-      let letter = numbering("A", bowls.len() + 1)
-      letters.push(letter)
-      bowls.push((..g, letter: letter, color: bowl-color(bowls.len()), step: index + 1))
+      bowls.push((..g, color: bowl-color(bowls.len()), step: index + 1))
     }
-    lettered.push((..current, letters: letters))
   }
 
   let facts = (
@@ -202,41 +254,70 @@
   )
   if servings != none { facts.push(("Serves", strong(servings))) }
 
-  let cooking-side = {
-    set par(leading: 0.5em, spacing: 0.6em)
-    header(title, source, facts)
-    section("Mise en place")
-    grid(
-      columns: (1fr, 1fr, 1fr),
-      gutter: 0.6em,
-      ..bowls.map(bowl-card),
-    )
-    section("Method")
-    method(lettered, bowls)
-  }
-
   set document(title: title)
-  set page(paper: paper, margin: (x: 0.55in, y: 0.5in))
+  set page(paper: paper, margin: margins)
   set text(font: font, size: sizes.first(), lang: "en")
 
-  layout(available => {
-    let height(size) = measure(
-      block(width: available.width, text(size: size, cooking-side)),
-      width: available.width,
-    ).height
-    let size = sizes.find(size => height(size) <= available.height)
-    text(size: if size == none { sizes.last() } else { size }, cooking-side)
-  })
-
-  pagebreak(to: "even")
-  [#metadata("shopping") <recipe-shopping>]
   let shopping-heading = {
     block(below: 0.9em, text(size: 2em, weight: "bold")[Shopping List])
     block(below: 1.4em, text(fill: muted)[
       #title#if servings != none [ · serves #servings]
     ])
   }
-  shopping-side(shopping-heading, aggregate(
-    bowls.map(bowl => bowl.items).join(default: ()),
-  ))
+
+  // Page breaks are only allowed outside containers, so the page area comes from
+  // the page settings instead of `layout()`.
+  context {
+    let available = (
+      width: page.width - 2 * margins.x,
+      height: page.height - 2 * margins.y,
+    )
+    let sized(size, body) = block(width: available.width, {
+      set par(leading: 0.5em, spacing: 0.6em)
+      text(size: size, body)
+    })
+    let height(body) = measure(body, width: available.width).height
+
+    // A cooking page holding the numbered steps, under the title on the first.
+    let cooking-page(fit, numbers, first) = {
+      // A row taller than most of a page cannot be kept in one piece.
+      let tall(row) = {
+        let row-height = height(sized(fit.size, method-grid(fit.columns, ..row)))
+        row-height > available.height * 0.75
+      }
+      sized(fit.size, {
+        if first { header(title, source, facts) }
+        method(numbers, steps.pos(), bowls, fit.columns, tall)
+      })
+    }
+
+    let every = range(1, steps.pos().len() + 1)
+    let fits(fit) = height(cooking-page(fit, every, true)) <= available.height
+    let fit = pick-fit(sizes, (columns, size) => fits((columns: columns, size: size)))
+
+    let pages = (every,)
+    if not fits(fit) {
+      let room(first) = available.height - height(cooking-page(fit, (), first))
+      let rows = every.map(number => {
+        let row = step-row(number, steps.pos().at(number - 1), bowls, fit.columns, false)
+        // Measured without the column headings, which `room` accounts for.
+        height(sized(fit.size, method-grid(fit.columns, ..row)))
+      })
+      pages = paginate(rows, room(true), room(false))
+        .map(indices => indices.map(index => every.at(index)))
+    }
+
+    cooking-page(fit, pages.first(), true)
+
+    pagebreak()
+    [#metadata("shopping") <recipe-shopping>]
+    shopping-side(shopping-heading, aggregate(
+      bowls.map(bowl => bowl.items).join(default: ()),
+    ))
+
+    for numbers in pages.slice(1) {
+      pagebreak(to: "odd")
+      cooking-page(fit, numbers, false)
+    }
+  }
 }

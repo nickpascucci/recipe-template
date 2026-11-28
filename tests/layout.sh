@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks pagination and input validation of rendered recipes.
+# Checks pagination, placement and input validation of rendered recipes.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -20,22 +20,44 @@ pages() {
   echo "$shopping ${#rendered[@]}"
 }
 
-for example in examples/*.typ; do
-  result=$(pages "$example" 2>&1)
-  [[ $result == "2 2" ]] || fail "$example: want shopping list on page 2 of 2, got: $result"
+# "<file> <shopping list page> <total pages>". The shopping list backs the first
+# sheet, even when the method runs onto a second.
+for expected in "examples/gnocchi.typ 2 2" "examples/tacos-al-pastor.typ 2 3" \
+  "tests/fixtures/crowded.typ 2 2"; do
+  read -r file want <<<"$expected"
+  result=$(pages "$file" 2>&1)
+  [[ $result == "$want" ]] || fail "$file: want shopping list page and total of $want, got: $result"
 done
 
-if result=$(pages tests/fixtures/overflow.typ 2>&1); then
-  read -r shopping total <<<"$result"
-  ((shopping > 2 && shopping % 2 == 0 && shopping == total)) ||
-    fail "overflow: want shopping list on a final even page, got: $result"
-else
-  fail "overflow: $result"
-fi
+# Method pages are all front faces, so that their sheets can lie side by side.
+for expected in "examples/tacos-al-pastor.typ [1,3]" "tests/fixtures/overflow.typ [1,3,5,"; do
+  read -r file want <<<"$expected"
+  result=$(typst eval --root . --in "$file" \
+    '{ import "/tests/alignment.typ": step-pages; step-pages(query(<recipe-anchor>)) }' 2>&1)
+  [[ $result == "$want"* ]] || fail "$file: want method on pages $want, got: $result"
+  [[ $result =~ [02468][],] ]] && fail "$file: method on a back face: $result"
+done
+result=$(pages tests/fixtures/overflow.typ 2>&1)
+[[ $result == "2 "* ]] || fail "overflow: want shopping list on page 2, got: $result"
+
+for file in examples/*.typ tests/fixtures/overflow.typ tests/fixtures/tall-step.typ \
+  tests/fixtures/crowded.typ; do
+  result=$(typst eval --root . --in "$file" \
+    '{ import "/tests/alignment.typ": problems; problems(query(<recipe-anchor>)) }' 2>&1)
+  [[ $result == "[]" ]] || fail "$file: bowl alignment: $result"
+done
+
+# Bowls sit two abreast only when that brings a recipe onto one page.
+for expected in examples/gnocchi:1 examples/tacos-al-pastor:1 tests/fixtures/crowded:2; do
+  file="${expected%:*}.typ"
+  result=$(typst eval --root . --in "$file" \
+    '{ import "/tests/alignment.typ": bowls-abreast; bowls-abreast(query(<recipe-anchor>)) }' 2>&1)
+  [[ $result == "${expected#*:}" ]] || fail "$file: want ${expected#*:} bowls abreast, got: $result"
+done
 
 highlights=$(typst eval --root . --in tests/fixtures/highlight.typ \
   'query(highlight).map(h => h.body.text + ":" + h.fill.to-hex()).join(", ")' 2>&1)
-# Bowls A, B and C are red, blue and yellow.
+# The three bowls are red, blue and yellow.
 want='"Oil:#ffd6d6, dressing:#d6e8ff, pepper flakes:#d6e8ff, lemon:#d6e8ff, oil:#fff1b8"'
 [[ $highlights == "$want" ]] || fail "highlight: want $want, got: $highlights"
 

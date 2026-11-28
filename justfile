@@ -3,6 +3,7 @@ test:
     typst compile --root . -f pdf tests/quantity.typ /dev/null
     typst compile --root . -f pdf tests/shopping.typ /dev/null
     typst compile --root . -f pdf tests/highlight.typ /dev/null
+    typst compile --root . -f pdf tests/fit.typ /dev/null
     bash tests/layout.sh
 
 # Render every example into build/

@@ -1,11 +1,11 @@
 # Recipe template
 
-A Typst template that prints a recipe on one sheet:
+A Typst template that prints a recipe for the counter:
 
-- **Front:** title, time, cost, major equipment, diet, mise en place bowls in
-  three columns, and the method.
-- **Back:** a shopping list with amounts combined across the recipe, grouped by
-  store aisle.
+- **Fronts:** title, time, cost, major equipment and diet, then two columns with
+  each step's mise en place bowls level with its instructions.
+- **Back of the first sheet:** a shopping list with amounts combined across the
+  recipe, grouped by store aisle.
 
 Requires [Typst](https://typst.app) 0.15. `just` is optional.
 
@@ -50,9 +50,10 @@ typst compile --root . examples/gnocchi.typ
 
 ### Order of use
 
-Each `step` declares the groups it uses, in order. The template letters them
-A, B, C… and prints them in that order, reading left to right, with the step
-number on each card. A step may have any number of groups, including none.
+Each `step` declares the groups it uses, in order, and the template places their
+bowls beside it. List each group on the first step that uses it. A step may have
+any number of groups, including none. A group's name is printed as its bowl's
+title.
 
 ### Color coding
 
@@ -69,8 +70,8 @@ group("Spices", called: "spices",
 
 Matching ignores case and covers whole words, so list plurals and short forms in
 `called:`. The longest match wins, and a word shared by two bowls takes the color
-of the most recent one. Twelve colors repeat in order; the bowl letters remain
-the unambiguous reference, including on black-and-white printers.
+of the most recent one. Twelve colors repeat in order. Color links a highlighted
+word to its bowl, so print in color.
 
 ### `recipe`
 
@@ -101,6 +102,25 @@ has an unmeasured use reads "+ more".
 
 ### Fitting the page
 
-The front uses the largest type from 12 pt down to 8 pt that fits one page. A
-longer recipe continues onto more pages at 8 pt, and the shopping list moves to
-the next even page so duplex printing still puts it on a reverse face.
+The front uses the largest type from 12 pt down to 11 pt that fits one page,
+with each step's bowls stacked. If none fits, bowls are tried two abreast: each
+step with several bowls widens its mise en place column and reads left to right,
+top to bottom.
+
+A recipe too long either way continues at 11 pt with stacked bowls, under
+repeated column headings. A step and its bowls stay on the same page unless
+together they are taller than three quarters of a page.
+
+### Printing
+
+Print double-sided, flipping on the long edge. The shopping list is always page
+2, and later cooking pages start on odd pages, so every cooking page can lie face
+up:
+
+```text
+             sheet 1             sheet 2
+  front   [ cooking 1     ]   [ cooking 2 ]
+  back    [ shopping list ]   [ blank     ]
+```
+
+A one-page recipe uses just the first sheet.

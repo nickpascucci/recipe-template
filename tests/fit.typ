@@ -1,0 +1,25 @@
+#import "../src/fit.typ": paginate, pick-fit
+
+#let sizes = (12pt, 11.5pt, 11pt)
+// `limits` is the largest size that fits with one and two bowl columns.
+#let pick(one, two) = pick-fit(sizes, (columns, size) => {
+  size <= if columns == 1 { one } else { two }
+})
+
+// One column whenever it fits one page, even if two could go larger.
+#assert.eq(pick(12pt, 12pt), (columns: 1, size: 12pt))
+#assert.eq(pick(11pt, 12pt), (columns: 1, size: 11pt))
+// Two columns when only they bring the recipe onto one page.
+#assert.eq(pick(0pt, 11.5pt), (columns: 2, size: 11.5pt))
+// Too long for one page either way: one column at the minimum size.
+#assert.eq(pick(0pt, 0pt), (columns: 1, size: 11pt))
+
+// Rows fill each page in order; the first page may hold less than later ones.
+#assert.eq(paginate((4pt, 4pt), 10pt, 10pt), ((0, 1),))
+#assert.eq(paginate((5pt, 5pt), 10pt, 10pt), ((0, 1),))
+#assert.eq(paginate((4pt, 4pt, 4pt), 10pt, 10pt), ((0, 1), (2,)))
+#assert.eq(paginate((4pt, 4pt, 4pt), 5pt, 10pt), ((0,), (1, 2)))
+// A row taller than a page takes one to itself, and no page is left empty.
+#assert.eq(paginate((12pt, 4pt), 10pt, 10pt), ((0,), (1,)))
+#assert.eq(paginate((4pt, 12pt, 4pt), 10pt, 10pt), ((0,), (1,), (2,)))
+#assert.eq(paginate((8pt, 4pt), 5pt, 10pt), ((0,), (1,)))
