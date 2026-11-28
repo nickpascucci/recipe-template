@@ -14,6 +14,7 @@
   cost: "£11",
   equipment: ("Large Dutch oven or heavy pot", "Blender or immersion blender"),
   diet: "vegetarian",
+  freezable: true,
   servings: "4–6",
 
   step(

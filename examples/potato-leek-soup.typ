@@ -13,6 +13,7 @@
   cost: "£4.40",
   equipment: ("Instant Pot", "Immersion blender"),
   diet: "vegetarian",
+  freezable: true,
   servings: "6–8",
 
   step(

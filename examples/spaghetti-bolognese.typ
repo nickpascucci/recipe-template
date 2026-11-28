@@ -13,6 +13,7 @@
   cost: "£15",
   equipment: ("Large saucepan with lid",),
   diet: "carnivore",
+  freezable: true,
   servings: "6",
 
   step(

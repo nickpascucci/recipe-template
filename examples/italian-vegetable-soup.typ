@@ -11,6 +11,7 @@
   cost: "£19",
   equipment: ("Large saucepan",),
   diet: "vegetarian",
+  freezable: true,
   servings: "8",
 
   step(

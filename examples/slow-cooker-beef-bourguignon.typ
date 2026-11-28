@@ -18,6 +18,7 @@
   cost: "£37",
   equipment: ("Slow cooker", "Large frying pan"),
   diet: "carnivore",
+  freezable: true,
   servings: "6–8",
 
   step(
