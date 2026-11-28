@@ -1,10 +1,16 @@
-#import "../lib.typ": group, ing, pause, qty, recipe, step, timer
+#import "../lib.typ": active, group, ing, pause, qty, recipe, step, timer, wait
 
 #recipe(
   title: "Slow Cooker Venison Chili",
   source: [Christi, ranchstylekitchen.com],
   time: "4 hr 10 min",
-  time-note: "10 min prep · High 3–4 hr or Low 6–8 hr",
+  timeline: (
+    active(10, "brown"),
+    wait(210, "slow cook", shown: "High 3–4 hr or Low 6–8 hr"),
+    active(5, "slurry"),
+    wait(15, "thicken"),
+    active(10, "serve"),
+  ),
   cost: "$30",
   equipment: ("Stove", "Large skillet", "Slow cooker"),
   diet: "carnivore",

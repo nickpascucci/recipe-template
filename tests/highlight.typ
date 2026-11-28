@@ -46,9 +46,25 @@
 // A term broken across lines still matches.
 #assert.eq(found(("pepper flakes",), "pepper\nflakes"), ("pepper\nflakes",))
 
-// Neighbouring bowls differ, and the palette repeats once exhausted.
-#assert.eq(range(12).map(bowl-color).dedup().len(), 12)
-#assert.eq(bowl-color(12), bowl-color(0))
+// A small set of muted tints, each distinct from the others at a glance.
+#assert.eq(palette.len(), 6)
+
+// Without conflicts, colors cycle, so neighbouring bowls differ.
+#assert.eq(assign-colors(3, ()), (0, 1, 2))
+#assert.eq(assign-colors(8, ()), (0, 1, 2, 3, 4, 5, 0, 1))
+// Bowls in conflict, such as two named in one step, differ. A bowl takes the
+// least recently used color still free.
+#assert.eq(assign-colors(7, ((0, 6),)), (0, 1, 2, 3, 4, 5, 1))
+#assert.eq(assign-colors(7, ((6, 0), (1, 6))), (0, 1, 2, 3, 4, 5, 2))
+// When every color conflicts, the least recently used is reused.
+#let all-pairs(n) = range(n).map(a => range(a + 1, n).map(b => (a, b))).join()
+#assert.eq(assign-colors(7, all-pairs(7)), (0, 1, 2, 3, 4, 5, 0))
+
+// The bowls a step's text names, through words or inline amounts.
+#assert.eq(named-bowls(bowls, 1, [Nothing here.]), ())
+#assert.eq(named-bowls(bowls, 1, [- Trim the *sprouts*.]), (0,))
+#assert.eq(named-bowls(bowls, 2, [Toss the sprouts with oil.]), (0, 1))
+#assert.eq(named-bowls(bowls, 3, [Add #qty("oil") and the pepper.]), (1, 2))
 
 // An inline amount resolves a term to one measured ingredient a step can see.
 #let measured = (

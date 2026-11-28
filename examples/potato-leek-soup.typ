@@ -1,9 +1,15 @@
-#import "../lib.typ": group, ing, pause, qty, recipe, step, timer
+#import "../lib.typ": active, group, ing, pause, qty, recipe, step, timer, wait
 
 #recipe(
   title: "Instant Pot Potato & Leek Soup",
   source: [Amy + Jacky, PressureCookRecipes.com],
   time: "50 min",
+  timeline: (
+    active(15, "sauté"),
+    wait(15, "pressure cook"),
+    wait(15, "release"),
+    active(5, "finish"),
+  ),
   cost: "$12",
   equipment: ("Instant Pot", "Immersion blender"),
   diet: "vegetarian",

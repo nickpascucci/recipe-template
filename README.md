@@ -85,8 +85,8 @@ without a quantity. A step and its alternatives stay on one page when they fit.
 
 ### Color coding
 
-Each bowl has a light fill color, and the method highlights its ingredients in
-the same color. A step highlights a bowl's title, and each ingredient's `name`
+Each bowl has a pale fill, and the method highlights its ingredients in the same
+color. A step highlights a bowl's title, and each ingredient's `name`
 plus any `called:` words, for bowls used in that step or earlier. A group takes
 `called:` too, for other words that mean the whole bowl:
 
@@ -99,8 +99,11 @@ group("Aromatics",
 
 Matching ignores case and covers whole words, so list plurals and short forms in
 `called:`. The longest match wins, and a word shared by two bowls takes the color
-of the most recent one. Twelve colors repeat in order. Color links a highlighted
-word to its bowl, so print in color.
+of the most recent one.
+
+Six colors are shared out in order of use. Bowls side by side, and bowls a step
+names together, get different colors; otherwise a bowl takes the color unused for
+longest. Color links a highlighted word to its bowl, so print in color.
 
 ### `recipe`
 
@@ -109,9 +112,32 @@ word to its bowl, so print in color.
 | `title`, `time`, `cost` | Required |
 | `equipment` | Required array of major equipment |
 | `diet` | Required: `"vegetarian"` or `"carnivore"` |
-| `time-note` | Breakdown shown under the time |
+| `timeline` | Phases drawn to scale under the facts; see below |
+| `time-note` | Breakdown shown under the time; overrides the timeline totals |
 | `servings`, `source` | Optional |
 | `paper`, `font` | Default `"us-letter"`, Atkinson Hyperlegible with Libertinus Serif as fallback |
+
+### Timeline
+
+For a recipe with long waits, `timeline` draws its time to scale across the page:
+dark for hands-on work, gray for waiting, each phase labelled at its start. The
+totals of each kind print under the time unless `time-note` is given.
+
+```typ
+#import "../lib.typ": active, wait
+#recipe(
+  ..
+  timeline: (
+    active(40, "prep"),
+    wait(240, "chill", shown: "4–36 hr"),
+    active(40, "crisp & serve"),
+  ),
+)
+```
+
+Minutes set the length. `shown:` sets the printed duration, such as a range.
+Labels that would collide join into one run, in phase order. Leave the timeline
+off a recipe with no wait worth planning around.
 
 ### `ing(name, quantity, unit)`
 
@@ -176,7 +202,8 @@ and write for a cook who:
 | Read at a distance | Atkinson Hyperlegible, designed for low vision, at 11 to 16 pt |
 | Legible amounts | Bold, leading each ingredient, fractions in full-size digits |
 | Find the ingredients | Bowls level with the step that first uses them |
-| Match words to bowls | One fill color per bowl, repeated behind its ingredients in the method |
+| Match words to bowls | One of six fill colors per bowl, repeated behind its ingredients in the method |
+| Plan the day | A to-scale timeline of hands-on and waiting time |
 | Keep your place | A checkbox for each action and a rule between steps |
 | Notice time | Gray blocks with a clock or pause icon |
 | Look ahead | A dashed "Heads up" block |
@@ -203,6 +230,7 @@ and write for a cook who:
 
 - Give every timed action a `timer` that says how the cook knows it is done.
 - Use `pause` for any wait long enough to leave the kitchen.
+- Give a recipe with such waits a `timeline`, matching its phases to the steps.
 - Where one step must start during another, put `ahead` before the timer it
   overlaps.
 - Put alternative methods in one step as `option` blocks, so the numbering stays a
@@ -231,7 +259,10 @@ and write for a cook who:
 ### Changing the design
 
 - Keep 11 pt as the smallest cooking type. Add a page before shrinking further.
-- Reserve color for ingredient identity. Callouts stay black and gray.
+- Reserve color for ingredient identity. Callouts and the timeline stay black
+  and gray.
+- Keep the palette small and the fills borderless; adjacency does most of the
+  linking, and color only has to separate neighbours.
 - Pair every color cue with a second one, such as a title, icon or label.
 - Keep body text at a contrast of at least 4.5:1 against its background.
 - Keep a step and its bowls together on one page.
@@ -250,10 +281,11 @@ Print at 100% scale, in color, double-sided, then:
 
 ### Known limitations
 
-- A highlighted word is tied to its bowl by color alone. The 12 fills are pale,
-  and gray and tan, orange and tan, and red and pink are close. Black-and-white
-  printing loses the link.
-- The tenth bowl color is gray and nearly disappears inside a timer or pause.
+- A highlighted word is tied to its bowl by color alone. Red and orange are the
+  closest pair. Black-and-white printing loses the link.
+- Colors repeat in a long recipe, so a step that names a bowl from much earlier
+  may share a color with a nearby bowl, when more than six bowls are in play.
+- Timeline minutes are the author's estimate, and a range shows at one length.
 - Preparation and notes on the cooking pages are gray italic, which is harder to
   read than the surrounding text.
 - The source, time breakdown and header labels print smaller than the cooking

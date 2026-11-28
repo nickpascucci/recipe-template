@@ -1,10 +1,16 @@
-#import "../lib.typ": ahead, group, ing, option, pause, qty, recipe, step, timer
+#import "../lib.typ": active, ahead, group, ing, option, pause, qty, recipe, step, timer, wait
 
 #recipe(
   title: "Homemade Tacos al Pastor",
   source: [J. Kenji López-Alt, Serious Eats],
   time: "11 hr 20 min",
-  time-note: "40 min prep · 4 hr 40 min cook · 6 hr chill",
+  timeline: (
+    active(40, "prep"),
+    wait(240, "chill", shown: "4–36 hr"),
+    wait(240, "roast", shown: "about 4 hr"),
+    wait(120, "chill", shown: "2 hr to overnight"),
+    active(40, "crisp & serve"),
+  ),
   cost: "$30",
   equipment: ("Stove", "Oven or grill", "Blender", "Disposable loaf pan"),
   diet: "carnivore",

@@ -2,10 +2,11 @@
 /// of the first.
 
 #import "fit.typ": paginate, pick-fit, pick-paged
-#import "highlight.typ": as-terms, bowl-color, highlight-mentions, mentions, state-amounts
+#import "highlight.typ": as-terms, assign-colors, highlight-mentions, mentions, named-bowls, palette, state-amounts
 #import "quantity.typ": format-qty
 #import "shopping.typ": aggregate, by-aisle, format-amounts, split-columns
 #import "steps.typ": checkbox
+#import "timeline.typ": check as check-timeline, strip as timeline-strip, summary, summary-text
 
 /// A mise en place bowl: ingredients that go into the pot together.
 ///
@@ -68,21 +69,25 @@
   text(fill: white, weight: "bold", bottom-edge: "descender", label),
 )
 
-#let header(title, source, facts) = {
+/// The title block: title, source, a row of facts and, given phases, the
+/// timeline strip.
+#let header(title, source, facts, phases) = {
   block(below: 0.8em, text(size: 2em, weight: "bold", par(leading: 0.4em, justify: false, title)))
   if source != none { block(below: 0.8em, text(size: 0.85em, fill: muted, source)) }
-  block(
-    width: 100%,
-    stroke: (y: 0.6pt + rule-color),
-    inset: (y: 0.6em),
+  block(width: 100%, stroke: (y: 0.6pt + rule-color), inset: (y: 0.6em), {
     grid(
       columns: facts.map(fact => fact.at(2, default: auto)),
       column-gutter: 1fr,
       // Keeps neighbours apart when the facts fill the width.
       inset: (right: 0.6em),
       ..facts.map(((label, value, ..)) => stack(spacing: 0.5em, caps(label), value)),
-    ),
-  )
+    )
+    if phases != none {
+      v(0.7em)
+      [#metadata(none)<recipe-timeline>]
+      timeline-strip(phases)
+    }
+  })
 }
 
 #let ingredient-line(use) = {
@@ -102,7 +107,6 @@
   width: 100%,
   breakable: false,
   fill: bowl.color,
-  stroke: 0.6pt + bowl.color.darken(20%),
   radius: 3pt,
   inset: 0.5em,
   {
@@ -163,6 +167,7 @@
             highlight-mentions(
               state-amounts(current.body, bowls, number),
               mentions(bowls, number),
+              bowls.map(bowl => bowl.color),
             )
           },
         )
@@ -250,6 +255,7 @@
   equipment: none,
   diet: none,
   servings: none,
+  timeline: none,
   paper: "us-letter",
   font: ("Atkinson Hyperlegible", "Libertinus Serif"),
   ..steps,
@@ -263,19 +269,40 @@
   )
   assert(type(equipment) == array, message: "equipment must be an array, e.g. (\"Stove\",)")
   assert(steps.named() == (:), message: "unknown recipe() argument: " + repr(steps.named()))
+  if timeline != none { check-timeline(timeline) }
 
-  // Color the bowls in order of use and record which step each belongs to.
+  // Record which step each bowl belongs to, then color the bowls so that those
+  // side by side, or named in one step, differ.
   let bowls = ()
   for (index, current) in steps.pos().enumerate() {
-    for g in current.groups {
-      bowls.push((..g, color: bowl-color(bowls.len()), step: index + 1))
+    for g in current.groups { bowls.push((..g, step: index + 1)) }
+  }
+  let conflicts = ()
+  for (index, current) in steps.pos().enumerate() {
+    let number = index + 1
+    let own = range(bowls.len()).filter(bowl => bowls.at(bowl).step == number)
+    let together = (own + named-bowls(bowls, number, current.body)).dedup()
+    for (position, a) in together.enumerate() {
+      for b in together.slice(position + 1) { conflicts.push((a, b)) }
     }
   }
+  bowls = bowls
+    .zip(assign-colors(bowls.len(), conflicts))
+    .map(((bowl, color)) => (..bowl, color: palette.at(color)))
 
   let facts = (
     ("Time", {
       strong(time)
-      if time-note != none { linebreak(); text(size: 0.8em, fill: muted, time-note) }
+      let (note, text-note) = if time-note != none {
+        (time-note, time-note)
+      } else if timeline != none {
+        (summary(timeline), summary-text(timeline))
+      } else { (none, none) }
+      if note != none {
+        linebreak()
+        text(size: 0.8em, fill: muted, note)
+        [#metadata(text-note)<recipe-time-note>]
+      }
     }),
     ("Cost", strong(cost)),
     ("Equipment", equipment.join(" · "), 32%),
@@ -315,7 +342,7 @@
         row-height > available.height * 0.75
       }
       sized(fit.size, {
-        if first { header(title, source, facts) }
+        if first { header(title, source, facts, timeline) }
         method(numbers, steps.pos(), bowls, fit.columns, tall)
       })
     }

@@ -61,14 +61,35 @@ done
 highlights=$(typst eval --root . --in tests/fixtures/highlight.typ \
   'query(highlight).map(h => h.body.text + ":" + h.fill.to-hex()).join(", ")' 2>&1)
 # The three bowls are red, blue and yellow.
-want='"Oil:#ffd6d6, dressing:#d6e8ff, pepper flakes:#d6e8ff, lemon:#d6e8ff, oil:#fff1b8"'
+want='"Oil:#f6cbc6, dressing:#c9dcf0, pepper flakes:#c9dcf0, lemon:#c9dcf0, oil:#f4e6a2"'
 [[ $highlights == "$want" ]] || fail "highlight: want $want, got: $highlights"
 
 # Inline amounts print beside the ingredient in its bowl's color.
 amounts=$(typst eval --root . --in tests/fixtures/qty.typ \
   '{ import "/tests/text.typ": highlighted; highlighted(query(highlight)) }' 2>&1)
-[[ $amounts == *'3 tbsp oil:#ffd6d6'* ]] ||
+[[ $amounts == *'3 tbsp oil:#f6cbc6'* ]] ||
   fail "inline amount: want 3 tbsp oil in red, got: $amounts"
+
+# Bowls named in one step differ in color, even once the palette has cycled.
+palette=$(typst eval --root . --in tests/fixtures/palette.typ \
+  '{ import "/tests/text.typ": highlighted; highlighted(query(highlight)) }' 2>&1)
+[[ $palette == *'apple:#f6cbc6, grape:#c9dcf0'* ]] ||
+  fail "palette: want apple red and grape blue, got: $palette"
+
+# A timeline draws one strip in the header and sums its time under the total.
+for expected in "tests/fixtures/timeline.typ 1" "examples/gnocchi.typ 0"; do
+  read -r file want <<<"$expected"
+  result=$(typst eval --root . --in "$file" 'query(<recipe-timeline>).len()' 2>&1)
+  [[ $result == "$want" ]] || fail "$file: want $want timeline strips, got: $result"
+done
+summary=$(typst eval --root . --in tests/fixtures/timeline.typ \
+  'query(<recipe-time-note>).map(note => note.value).join()' 2>&1)
+[[ $summary == '"15 min hands-on · 55 min waiting"' ]] ||
+  fail "timeline: want the hands-on summary as the time note, got: $summary"
+
+output=$(typst compile --root . -f pdf tests/fixtures/bad-timeline.typ /dev/null 2>&1) &&
+  fail "bad timeline: compiled successfully"
+[[ $output == *"active(..) and wait(..)"* ]] || fail "bad timeline: missing message: $output"
 
 output=$(typst compile --root . -f pdf tests/fixtures/bad-qty.typ /dev/null 2>&1) &&
   fail "bad amount: compiled successfully"

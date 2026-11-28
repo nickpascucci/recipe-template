@@ -1,10 +1,16 @@
-#import "../lib.typ": ing, group, qty, recipe, step, timer, pause
+#import "../lib.typ": active, group, ing, pause, qty, recipe, step, timer, wait
 
 #recipe(
   title: "One Pot Mexican Chicken and Rice",
   source: [Nagi, RecipeTin Eats],
-  time: "55 min",
-  time-note: "15 min prep · 50 min cook",
+  time: "1 hr 15 min",
+  timeline: (
+    active(20, "prep & sear"),
+    wait(25, "bake covered"),
+    wait(15, "uncovered"),
+    wait(10, "rest"),
+    active(5, "serve"),
+  ),
   cost: "TBC",
   equipment: ("Oven", "Large ovenproof skillet with lid"),
   diet: "carnivore",

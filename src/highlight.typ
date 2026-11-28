@@ -3,13 +3,32 @@
 
 #import "quantity.typ": format-qty
 
+// Red, blue, yellow, green, purple and orange tints at similar lightness, so
+// black text reads equally well on each. Gray is left for the timing callouts.
 #let palette = (
-  "#ffd6d6", "#d6e8ff", "#fff1b8", "#d9f2d0", "#ead9ff", "#ffdfbf",
-  "#c9f0ee", "#ffd6ee", "#e6e9b8", "#dcdcdc", "#eddccb", "#cfd3ff",
+  "#f6cbc6", "#c9dcf0", "#f4e6a2", "#cfe8c8", "#e0d1ee", "#f9d6ad",
 ).map(rgb)
 
-/// Fill color of the bowl at a zero-based position.
-#let bowl-color(index) = palette.at(calc.rem(index, palette.len()))
+/// Palette positions for `count` bowls in order of use. Neighbouring bowls, and
+/// each `(a, b)` pair in `conflicts`, get different colors where the palette
+/// allows. A bowl takes the least recently used color still free.
+#let assign-colors(count, conflicts) = {
+  let colors = ()
+  let last-used = palette.map(_ => -1)
+  for bowl in range(count) {
+    let rivals = conflicts
+      .filter(pair => bowl in pair)
+      .map(((a, b)) => if a == bowl { b } else { a })
+    if bowl > 0 { rivals.push(bowl - 1) }
+    let taken = rivals.filter(other => other < bowl).map(other => colors.at(other))
+    let by-age = range(palette.len()).sorted(key: color => last-used.at(color))
+    let free = by-age.filter(color => color not in taken)
+    let color = free.at(0, default: by-age.first())
+    colors.push(color)
+    last-used.at(color) = bowl
+  }
+  colors
+}
 
 /// Normalizes a `called:` argument, a string or array of strings, to an array.
 #let as-terms(called) = if type(called) == str { (called,) } else { called }
@@ -51,8 +70,8 @@
   "(?i)(?:" + longest-first.map(term-pattern).join("|") + ")"
 }
 
-#let mark(bowl, body) = highlight(
-  fill: bowl-color(bowl),
+#let mark(color, body) = highlight(
+  fill: color,
   top-edge: "ascender",
   bottom-edge: "descender",
   extent: 1pt,
@@ -60,12 +79,31 @@
   body,
 )
 
-/// Highlights the mentions in `body`, given the result of `mentions`.
-#let highlight-mentions(body, terms) = {
+/// Highlights the mentions in `body`, given the result of `mentions` and the
+/// bowls' colors.
+#let highlight-mentions(body, terms, colors) = {
   let pattern = mention-pattern(terms.keys())
   if pattern == none { return body }
-  show regex(pattern): found => mark(terms.at(canonical(found.text)), found)
+  show regex(pattern): found => mark(colors.at(terms.at(canonical(found.text))), found)
   body
+}
+
+// The words of `body`, with each inline amount as its term.
+#let words(body) = {
+  if type(body) == str { body }
+  else if body.func() == metadata { if type(body.value) == str { " " + body.value + " " } else { " " } }
+  else if body.has("text") { words(body.text) }
+  else if body.has("children") { body.children.map(words).join(default: "") }
+  else if body.has("body") { words(body.body) }
+  else { " " }
+}
+
+/// Positions of the bowls that `body`, the text of `step`, names, in order.
+#let named-bowls(bowls, step, body) = {
+  let terms = mentions(bowls, step)
+  let pattern = mention-pattern(terms.keys())
+  if pattern == none { return () }
+  words(body).matches(regex(pattern)).map(found => terms.at(canonical(found.text))).dedup().sorted()
 }
 
 /// Resolves a term in `step` to the one measured ingredient it names, as
@@ -90,7 +128,7 @@
     let found = find-use(bowls, step, placeholder.value)
     assert("error" not in found, message: found.at("error", default: ""))
     let amount = format-qty(found.use.qty, found.use.unit).replace(" ", "\u{a0}")
-    box(mark(found.bowl)[*#amount*~#placeholder.value])
+    box(mark(bowls.at(found.bowl).color)[*#amount*~#placeholder.value])
   }
   body
 }
