@@ -12,6 +12,7 @@
     active(5, "serve"),
   ),
   cost: "£7.37",
+  freezable: true,
   equipment: ("Oven", "Large ovenproof skillet with lid"),
   diet: "carnivore",
   servings: "5",
