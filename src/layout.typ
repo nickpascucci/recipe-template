@@ -5,7 +5,7 @@
 #import "highlight.typ": as-terms, assign-colors, highlight-mentions, mentions, named-bowls, palette, state-amounts
 #import "quantity.typ": format-qty
 #import "shopping.typ": aggregate, by-aisle, format-amounts, split-columns
-#import "steps.typ": arrow, checkbox
+#import "steps.typ": arrow, checkbox, snowflake
 #import "timeline.typ": check as check-timeline, strip as timeline-strip, summary, summary-text
 
 /// A mise en place bowl: ingredients that go into the pot together.
@@ -69,10 +69,22 @@
   text(fill: white, weight: "bold", bottom-edge: "descender", label),
 )
 
-/// The title block: title, source, a row of facts and, given phases, the
-/// timeline strip.
-#let header(title, source, facts, phases) = {
-  block(below: 0.8em, text(size: 2em, weight: "bold", par(leading: 0.4em, justify: false, title)))
+/// The title block: title, with a snowflake at the right for a freezable
+/// recipe, then source, a row of facts and, given phases, the timeline strip.
+#let header(title, source, facts, phases, freezable) = {
+  let heading = text(size: 2em, weight: "bold", par(leading: 0.4em, justify: false, title))
+  block(below: 0.8em, if freezable {
+    grid(
+      columns: (1fr, auto),
+      column-gutter: 0.6em,
+      heading,
+      // Level with the title's first line, about its cap height.
+      pad(top: 0.15em, {
+        [#metadata(none)<recipe-freezable>]
+        snowflake(size: 1.4em)
+      }),
+    )
+  } else { heading })
   if source != none { block(below: 0.8em, text(size: 0.85em, fill: muted, source)) }
   block(width: 100%, stroke: (y: 0.6pt + rule-color), inset: (y: 0.6em), {
     grid(
@@ -262,6 +274,7 @@
   diet: none,
   servings: none,
   timeline: none,
+  freezable: false,
   paper: "us-letter",
   font: ("Atkinson Hyperlegible", "Libertinus Serif"),
   ..steps,
@@ -276,6 +289,7 @@
   assert(type(equipment) == array, message: "equipment must be an array, e.g. (\"Stove\",)")
   assert(steps.named() == (:), message: "unknown recipe() argument: " + repr(steps.named()))
   if timeline != none { check-timeline(timeline) }
+  assert(type(freezable) == bool, message: "freezable must be true or false")
 
   // Record which step each bowl belongs to, then color the bowls so that those
   // side by side, or named in one step, differ.
@@ -348,7 +362,7 @@
         row-height > available.height * 0.75
       }
       sized(fit.size, {
-        if first { header(title, source, facts, timeline) }
+        if first { header(title, source, facts, timeline, freezable) }
         method(numbers, steps.pos(), bowls, fit.columns, tall)
       })
     }

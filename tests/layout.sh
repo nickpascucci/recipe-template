@@ -99,6 +99,16 @@ for expected in "examples/tacos-al-pastor.typ [1,3]" "examples/one-pot-mexican-c
   [[ $result == "$want" ]] || fail "$file: want continued markers on pages $want, got: $result"
 done
 
+# A freezable recipe shows a snowflake at the right of its title, on the first
+# page: below the top margin, within the title's first line, right of center.
+for expected in "tests/fixtures/freezable.typ [[1,true]]" "examples/gnocchi.typ []"; do
+  read -r file want <<<"$expected"
+  result=$(typst eval --root . --in "$file" \
+    'query(<recipe-freezable>).map(m => m.location().position())
+      .map(p => (p.page, p.y >= 0.5in and p.y < 0.9in and p.x > 4.25in))' 2>&1)
+  [[ $result == "$want" ]] || fail "$file: want snowflakes at $want (page, in title row), got: $result"
+done
+
 output=$(typst compile --root . -f pdf tests/fixtures/bad-qty.typ /dev/null 2>&1) &&
   fail "bad amount: compiled successfully"
 [[ $output == *"no ingredient"* ]] || fail "bad amount: missing message: $output"

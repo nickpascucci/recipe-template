@@ -115,6 +115,7 @@ longest. Color links a highlighted word to its bowl, so print in color.
 | `timeline` | Phases drawn to scale under the facts; see below |
 | `time-note` | Breakdown shown under the time; overrides the timeline totals |
 | `servings`, `source` | Optional |
+| `freezable` | `true` puts a blue snowflake at the right of the title |
 | `paper`, `font` | Default `"us-letter"`, Atkinson Hyperlegible with Libertinus Serif as fallback |
 
 ### Timeline
@@ -261,7 +262,7 @@ and write for a cook who:
 
 - Keep 11 pt as the smallest cooking type. Add a page before shrinking further.
 - Reserve color for ingredient identity. Callouts and the timeline stay black
-  and gray.
+  and gray. The freezer snowflake beside the title is the one exception.
 - Keep the palette small and the fills borderless; adjacency does most of the
   linking, and color only has to separate neighbours.
 - Pair every color cue with a second one, such as a title, icon or label.

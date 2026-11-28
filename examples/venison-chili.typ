@@ -15,6 +15,7 @@
   equipment: ("Stove", "Large skillet", "Slow cooker"),
   diet: "carnivore",
   servings: "4",
+  freezable: true,
 
   step(
     group("Oil",

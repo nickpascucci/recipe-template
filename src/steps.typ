@@ -34,6 +34,22 @@
   place(polygon(fill: black, (0.52em, 0.08em), (0.95em, 0.35em), (0.52em, 0.62em)))
 })
 
+/// A six-armed snowflake, drawn since the font has none.
+#let snowflake(size: 1em, paint: rgb("#1f5fa8")) = box(width: size, height: size, {
+  let center = size / 2
+  let at(from, angle, length) = (from.at(0) + length * calc.cos(angle), from.at(1) + length * calc.sin(angle))
+  let stroke = (paint: paint, thickness: size * 0.08, cap: "round")
+  let arm = size * 0.46
+  for turn in range(6) {
+    let angle = turn * 60deg
+    place(line(start: (center, center), end: at((center, center), angle, arm), stroke: stroke))
+    let fork = at((center, center), angle, arm * 0.55)
+    for side in (-1, 1) {
+      place(line(start: fork, end: at(fork, angle + side * 45deg, arm * 0.32), stroke: stroke))
+    }
+  }
+})
+
 // Background of the callouts that mark time passing.
 #let shade = luma(225)
 
