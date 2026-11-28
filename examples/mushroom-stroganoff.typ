@@ -6,7 +6,7 @@
   time: "Under 1 hr",
   time-note: "Under 30 min prep · 10–30 min cook",
   cost: "£4.05",
-  equipment: ("Stove", "Wide frying pan", "Saucepan"),
+  equipment: ("Stove", "Wide frying pan", "Pot"),
   diet: "vegetarian",
   servings: "4",
 
@@ -45,37 +45,37 @@
       ing("paprika", 1, "tsp", aisle: "Spices"),
     ),
     group("Stock",
-      ing("vegetable stock", 250, "ml", note: "9\u{a0}fl\u{a0}oz", prep: "made from a stock cube", aisle: "Pantry", called: "stock",
+      ing("vegetable stock cube", 0.5, "cube", aisle: "Pantry", called: "stock",
         buy: ing("vegetable stock cube", 1, aisle: "Pantry")),
     ),
   )[
     - Add the seasoning.
     - Stir until everything is coated.
-    - Pour in #qty("stock"), stirring as you pour.
-    #ahead[start the rice in step 4 now.]
+    - Add in #qty("stock"), stirring as you pour. Add a splash of water if needed.
+    #ahead[start the noodles in step 4 now.]
     #timer("5 min")[at a gentle simmer]
   ],
 
   step(
-    group("Rice",
-      ing("rice", 200, "g", note: "7\u{a0}oz", aisle: "Pantry"),
+    group("Noodles",
+      ing("fusilli", 500, "g", note: "fresh pasta is best", aisle: "Pantry"),
     ),
   )[
-    - Cook #qty("rice") in the saucepan, following the packet.
+    - Cook #qty("fusilli") in the pot, following the packet.
     #timer("Packet time")[until tender]
   ],
 
   step(
     group("Cream & lemon",
-      ing("soured cream", 200, "ml", note: "7\u{a0}fl\u{a0}oz", aisle: "Dairy & Eggs", called: "cream"),
+      ing("crème fraîche", 200, "ml", aisle: "Dairy & Eggs"),
       ing("lemon wedges", 2, prep: "from 1 lemon cut in six", aisle: "Produce",
         buy: ing("lemon", 1, aisle: "Produce")),
       ing("salt", prep: "to taste", aisle: "Spices"),
       ing("black pepper", prep: "freshly ground, to taste", aisle: "Spices"),
     ),
   )[
-    - Once the rice is cooked, take the frying pan off the heat.
-    - Stir in #qty("soured cream").
+    - Once the noodles are cooked, take the frying pan off the heat.
+    - Stir in #qty("crème fraîche").
     - Squeeze in the juice of #qty("lemon wedges").
     - Mix everything into the *stroganoff*.
     - Add salt and black pepper to taste.
@@ -86,7 +86,7 @@
       ing("lemon wedges", 4, prep: "the rest of the lemon", buy: none),
     ),
   )[
-    - Serve the stroganoff with the rice.
+    - Serve the stroganoff with the noodles.
     - Set #qty("lemon wedges") alongside.
   ],
 )
