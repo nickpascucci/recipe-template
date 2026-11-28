@@ -11,7 +11,7 @@
     wait(15, "thicken"),
     active(10, "serve"),
   ),
-  cost: "£22.01",
+  cost: "£22",
   equipment: ("Stove", "Large skillet", "Slow cooker"),
   diet: "carnivore",
   servings: "4",

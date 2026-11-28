@@ -11,7 +11,7 @@
     wait(120, "chill", shown: "2 hr to overnight"),
     active(40, "crisp & serve"),
   ),
-  cost: "£27.30",
+  cost: "£27",
   equipment: ("Stove", "Oven or grill", "Blender", "Disposable loaf pan"),
   diet: "carnivore",
   servings: "6–8",

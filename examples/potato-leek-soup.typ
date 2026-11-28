@@ -10,7 +10,7 @@
     wait(15, "release"),
     active(5, "finish"),
   ),
-  cost: "£4.40",
+  cost: "£5",
   equipment: ("Instant Pot", "Immersion blender"),
   diet: "vegetarian",
   freezable: true,

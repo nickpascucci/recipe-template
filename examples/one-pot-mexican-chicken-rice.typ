@@ -11,7 +11,7 @@
     wait(10, "rest"),
     active(5, "serve"),
   ),
-  cost: "£7.37",
+  cost: "£8",
   freezable: true,
   equipment: ("Oven", "Large ovenproof skillet with lid"),
   diet: "carnivore",

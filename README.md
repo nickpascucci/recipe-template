@@ -250,6 +250,7 @@ and write for a cook who:
   word throughout. An unlisted word gets no highlight.
 - Record substitutes and package weights in `note:`, and use `optional: true`, so
   both reach the shopping list.
+- When estimating cost, don't be too precise - round to whole numbers.
 
 **Text**
 
