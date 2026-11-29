@@ -277,7 +277,7 @@
   servings: none,
   timeline: none,
   freezable: false,
-  paper: "us-letter",
+  paper: "a4",
   font: ("Atkinson Hyperlegible", "Libertinus Serif"),
   ..steps,
 ) = {

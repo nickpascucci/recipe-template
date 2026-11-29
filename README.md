@@ -116,7 +116,7 @@ longest. Color links a highlighted word to its bowl, so print in color.
 | `time-note` | Breakdown shown under the time; overrides the timeline totals |
 | `servings`, `source` | Optional |
 | `freezable` | `true` puts a blue snowflake at the right of the title |
-| `paper`, `font` | Default `"us-letter"`, Atkinson Hyperlegible with Libertinus Serif as fallback |
+| `paper`, `font` | Default `"a4"`, Atkinson Hyperlegible with Libertinus Serif as fallback |
 
 ### Timeline
 
