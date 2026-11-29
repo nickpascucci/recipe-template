@@ -207,6 +207,7 @@
 ))
 
 #let aisle-block(aisle, entries, breakable) = block(width: 100%, breakable: breakable, below: 1.4em, {
+  [#metadata(aisle)<recipe-aisle>]
   section(aisle)
   for item in entries {
     // The amount leads the name so the two cannot be read across the wrong rows.
@@ -217,6 +218,7 @@
       column-gutter: 0.5em,
       checkbox,
       par(justify: false, leading: 0.4em, {
+        [#metadata(item.name)<recipe-item>]
         if amounts != "" [*#amounts* ]
         item.name
         if details.len() > 0 {

@@ -199,6 +199,9 @@ and write for a cook who:
 
 ### What the template provides
 
+`just docs` builds an annotated guide, `build/accessibility.pdf`: a sample
+recipe's pages with each feature numbered and explained.
+
 | Need | Provision |
 |---|---|
 | Read at a distance | Atkinson Hyperlegible, designed for low vision, at 11 to 16 pt |

@@ -13,6 +13,10 @@ build:
     mkdir -p build
     for f in examples/*.typ; do typst compile --root . "$f" "build/$(basename "$f" .typ).pdf" || exit 1; done
 
+# Build the annotated accessibility guide into build/accessibility.pdf
+docs:
+    bash docs/build.sh
+
 # Re-render one example on save, e.g. `just watch gnocchi`
 watch name:
     mkdir -p build

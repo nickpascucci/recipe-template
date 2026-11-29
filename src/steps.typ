@@ -7,7 +7,7 @@
 /// `called` alias of a single measured ingredient in this step or an earlier one.
 #let qty(term) = [#metadata(term)<recipe-qty>]
 
-#let checkbox = box(width: 0.75em, height: 0.75em, stroke: 0.07em + black, radius: 0.1em)
+#let checkbox = box(width: 0.75em, height: 0.75em, stroke: 0.07em + black, radius: 0.1em)[#metadata(none)<recipe-checkbox>]
 
 #let icon(..shapes) = box(width: 1em, height: 1em, {
   for shape in shapes.pos() { place(shape) }
@@ -53,7 +53,8 @@
 // Background of the callouts that mark time passing.
 #let shade = luma(225)
 
-#let callout(symbol, body, ..style) = block(
+// `kind` tags the callout for the annotated guide in docs/.
+#let callout(kind, symbol, body, ..style) = block(
   width: 100%,
   breakable: false,
   above: 0.45em,
@@ -61,19 +62,22 @@
   inset: 0.3em,
   radius: 0.2em,
   ..style,
-  grid(columns: (auto, 1fr), column-gutter: 0.6em, symbol, body),
+  {
+    [#metadata(kind)<recipe-callout>]
+    grid(columns: (auto, 1fr), column-gutter: 0.6em, symbol, body)
+  },
 )
 
 /// Something to time, with the sign that it is done:
 /// `#timer("3–5 min")[until well browned]`.
-#let timer(time, cue) = callout(clock, fill: shade)[*#time* #cue]
+#let timer(time, cue) = callout("timer", clock, fill: shade)[*#time* #cue]
 
 /// A long wait where the cook can walk away:
 /// `#pause("4–36 hr")[Refrigerate.]`.
-#let pause(time, cue) = callout(bars, fill: shade)[*Stop here · #time* \ #cue]
+#let pause(time, cue) = callout("pause", bars, fill: shade)[*Stop here · #time* \ #cue]
 
 /// A warning to act before this step ends.
-#let ahead(body) = callout(pointer, stroke: (paint: black, thickness: 0.1em, dash: "dashed"))[
+#let ahead(body) = callout("ahead", pointer, stroke: (paint: black, thickness: 0.1em, dash: "dashed"))[
   *Heads up:* #body
 ]
 
@@ -85,6 +89,7 @@
   inset: (left: 0.7em),
   stroke: (left: 0.25em + black),
   {
+    [#metadata("option")<recipe-callout>]
     block(below: 0.6em, strong(name))
     body
   },
